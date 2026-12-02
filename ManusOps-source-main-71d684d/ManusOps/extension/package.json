@@ -1,0 +1,16 @@
+{
+  "name": "ebay-manager-extension",
+  "private": true,
+  "version": "0.12.0",
+  "scripts": {
+    "build": "esbuild src/background.ts src/content.ts src/popup.ts --bundle --outdir=dist --target=chrome120",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.4"
+  }
+}

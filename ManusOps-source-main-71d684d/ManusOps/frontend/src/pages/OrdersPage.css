@@ -1,0 +1,107 @@
+/* G2a: phạm vi cửa hàng đứng riêng trên hàng thao tác; bộ lọc trạng thái và bảng ở trong một thẻ Aven. */
+
+.orders-toolbar { min-width: 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.orders-toolbar__scope, .orders-toolbar__actions { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.orders-toolbar__scope .fchip { background: var(--fill-scope); border-color: transparent; }
+.orders-toolbar__scope .fchip.on { color: var(--text-inverse); background: var(--fill-dark); }
+@media (max-width: 560px) { .orders-toolbar__actions { width: 100%; } }
+
+/* Số liệu cạnh tiêu đề */
+.orders-meta b { color: var(--text); font-weight: var(--fw-medium); }
+
+/* Bảng dày kiểu vận hành: ô 8px ngang để 7 cột mặc định + menu vừa nhiều nhất có thể ở 1440 */
+.orders-table .ui-table th, .orders-table .ui-table td { padding-left: 8px; padding-right: 8px; }
+.orders-table .ui-table th:first-child, .orders-table .ui-table td:first-child { padding-left: 12px; }
+
+/* Dòng bảng: vạch đỏ bên trái chỉ cho quá hạn; đơn hủy/hoàn chữ xám */
+.orders-row--overdue td:first-child { box-shadow: inset 3px 0 var(--critical-fill); }
+.orders-row--closed td, .orders-row--closed .orders-product__title, .orders-row--closed .orders-copy { color: var(--text-2); }
+
+.orders-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orders-date span { display: block; }
+.orders-date small { display: block; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+
+/* Ô Đơn hàng: ảnh 40px + mã đơn / tiêu đề / SKU */
+.orders-product { min-width: 228px; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; }
+.orders-thumb { width: 40px; height: 40px; display: grid; place-items: center; flex: 0 0 40px; overflow: hidden; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-2); }
+.orders-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.orders-product__copy { min-width: 0; display: grid; gap: 1px; }
+.orders-product__id { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: var(--fs-12); line-height: var(--lh-16); }
+.orders-product__id .ui-badge { flex: 0 0 auto; }
+.orders-copy { flex: 0 0 auto; max-width: 100%; overflow: hidden; color: var(--link); font-size: var(--fs-12); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.orders-copy:hover { text-decoration: underline; text-underline-offset: 2px; }
+.orders-copy-icon { width: 32px; height: 32px; display: inline-grid; place-items: center; flex: 0 0 32px; padding: 0; color: var(--text-2); background: transparent; border: 0; border-radius: var(--r-2); cursor: pointer; }
+.orders-copy-icon:hover { color: var(--text); background: var(--surface-hover); }
+.orders-copy-icon:focus-visible { outline: var(--focus); }
+.orders-note { width: 18px; height: 18px; display: inline-grid; place-items: center; flex: 0 0 18px; color: var(--warning-text); background: var(--warning-bg); border-radius: var(--r-1); cursor: help; }
+.orders-product__store { overflow: hidden; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; }
+.orders-product__title { max-width: 30ch; overflow: hidden; color: var(--text); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+.orders-product__title:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.orders-product__sub { overflow: hidden; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Ô Xử lý: badge + dòng phụ + nút một bấm cho Fulfillment (ô tự giãn theo nội dung) */
+/* Lưới ở div bên trong td (O2.1): td phải giữ display: table-cell, nếu không dòng đổi nền để lại mảng trắng. */
+.orders-internal { display: grid; gap: 4px; justify-items: start; align-content: center; }
+/* Cột Tình trạng (O2.3): một viên + một dòng phụ theo giai đoạn (hạn gửi hoặc ngày giao dự kiến). */
+.orders-status { display: inline-grid; gap: 2px; justify-items: start; }
+.orders-status small { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orders-status--end { justify-items: end; text-align: right; }
+.orders-internal small { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.orders-internal .orders-fnote { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orders-pull { display: grid; gap: 6px; min-width: 240px; }
+.orders-pull input { min-height: var(--control-h-sm); padding: 0 8px; font-size: var(--fs-12); }
+.orders-pull__actions { display: flex; gap: 6px; }
+
+.orders-track { max-width: 150px; display: inline-flex; align-items: center; gap: 5px; color: var(--link); font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orders-track span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.orders-track svg { flex: 0 0 auto; color: var(--text-2); }
+.orders-track:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.orders-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Tiền phải đọc được ngay (Minsu 2026-09-25: "hơi bé và không nhìn rõ"): số chính 15.5 đậm vừa, dòng phụ 12.5 màu chữ phụ đậm. */
+.orders-money strong { display: block; font-size: var(--fs-15-5); line-height: var(--lh-20); font-weight: var(--fw-medium); }
+.orders-money small { display: block; color: var(--text-2); font-size: var(--fs-12-5); line-height: var(--lh-16); }
+.orders-money__missing { color: var(--text-2); font-size: var(--fs-12); }
+
+.orders-buyer { white-space: nowrap; }
+.orders-buyer strong { display: block; font-weight: var(--fw-medium); }
+.orders-buyer small { display: block; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+
+.orders-assignee { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.orders-assignee--none { color: var(--text-2); }
+.orders-avatar { width: 22px; height: 22px; display: inline-grid; place-items: center; flex: 0 0 22px; color: var(--av-8-fg); background: var(--av-8); border-radius: var(--r-full); font-size: var(--fs-11); font-weight: 500; }
+
+/* Hàng lọc: số kết quả bên phải; bộ lọc đã lưu dưới hàng lọc */
+.orders-results { display: inline-flex; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orders-results b { color: var(--text); font-weight: var(--fw-medium); }
+.orders-views { min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 16px; color: var(--text-2); border-bottom: 1px solid var(--border-2); font-size: var(--fs-12); }
+.orders-view { display: inline-flex; align-items: stretch; background: var(--surface); border: 1px solid var(--border-3); border-radius: var(--r-2); }
+.orders-view > button { min-height: 26px; display: inline-flex; align-items: center; padding: 0 8px; color: var(--text); background: transparent; border: 0; font-size: var(--fs-12); cursor: pointer; }
+.orders-view > button:hover { background: var(--surface-hover); }
+.orders-view > .orders-view__x { width: 24px; padding: 0; justify-content: center; color: var(--text-2); border-left: 1px solid var(--border); }
+.orders-view > button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.orders-state { padding: 16px; }
+
+/* Xem nhanh (Drawer) */
+.orders-kv { display: grid; margin: 0; }
+.orders-kv > div { min-height: 36px; display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr); align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border-2); }
+.orders-kv dt { color: var(--text-2); font-size: var(--fs-12); }
+.orders-kv dd { min-width: 0; display: flex; justify-content: flex-end; margin: 0; color: var(--text); font-weight: var(--fw-medium); text-align: right; overflow-wrap: anywhere; }
+.orders-drawer__title { min-width: 0; display: inline-flex; align-items: center; gap: 4px; }
+.orders-drawer__title a { min-width: 0; overflow: hidden; color: inherit; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.orders-drawer__title a:hover { color: var(--link); text-decoration: underline; }
+.orders-drawer__money { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-2); }
+.orders-drawer__money h3 { margin: 0 0 8px; font-size: var(--fs-15-5); font-weight: var(--fw-medium); }
+.orders-drawer__money dd { flex-direction: column; align-items: flex-end; font-size: var(--fs-14); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.orders-drawer__money dd small { display: block; color: var(--text-2); font-size: var(--fs-12); font-weight: var(--fw-regular); }
+.orders-drawer__net dd { font-size: var(--fs-24); line-height: var(--lh-28); font-weight: var(--fw-medium); }
+.orders-drawer__pending dd { color: var(--text-2); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+/* Phí trừ màu đỏ như khối Tài chính ở Chi tiết đơn (.orders-kv dd đặt màu chữ chính nên phải nói rõ ở đây). */
+.orders-kv dd.neg { color: var(--critical-text); }
+.orders-drawer__form { display: grid; gap: 12px; margin-top: 16px; }
+.orders-drawer__note { margin-top: 16px; }
+.orders-drawer__lines { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.orders-drawer__lines li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-2); }
+.orders-drawer__lines li > div { min-width: 0; display: grid; gap: 2px; }
+.orders-drawer__lines strong { overflow: hidden; font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+.orders-drawer__lines small { color: var(--text-2); font-size: var(--fs-12); }

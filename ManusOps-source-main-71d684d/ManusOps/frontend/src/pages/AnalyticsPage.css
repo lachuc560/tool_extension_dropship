@@ -1,0 +1,17 @@
+/* G2a: biểu đồ dùng tỷ lệ 1.7/1 của Aven và xếp dọc khi cột phụ không còn đủ chỗ. */
+.analytics-store-select { min-width: 180px; }
+.analytics-chart-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; }
+.analytics-chart-grid > * { min-width: 0; }
+.analytics-product { min-width: 280px; display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; }
+.analytics-product img, .analytics-product__placeholder { width: 40px; height: 40px; display: block; object-fit: cover; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: var(--r-2); }
+.analytics-product strong { overflow: hidden; font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+.analytics-state { display: inline-flex; align-items: center; gap: 8px; }
+.analytics-state strong { font-weight: var(--fw-medium); }
+@media (max-width: 1300px) {
+  .analytics-chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .analytics-chart-grid .ui-card__header-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); }
+  .analytics-chart-grid .ui-card__actions { grid-column: 1 / -1; justify-content: flex-start; margin-left: 0; }
+  .analytics-chart-grid .chart-legend { flex-wrap: wrap; }
+}

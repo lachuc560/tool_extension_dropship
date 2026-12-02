@@ -1,0 +1,40 @@
+/* Chọn không gian, ngoài khung: nền giấy, hai thẻ trắng bo 20. Trang không còn trong route nhưng vẫn theo hợp đồng Aven. */
+.switcher-page { min-height: 100dvh; padding: 24px 16px 32px; background: var(--bg); color: var(--text); }
+.switcher-top { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.switcher-user__name { color: var(--text); font-weight: var(--fw-medium); }
+.switcher-user__role { color: var(--text-3); }
+.switcher-top .top-user { display: flex; align-items: center; gap: 8px; }
+.switcher-body { max-width: 880px; margin: 48px auto 0; }
+.switcher-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--text-3); font-size: var(--fs-12); letter-spacing: .04em; }
+.switcher-eyebrow .pulse { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--accent); }
+.hero { max-width: 28ch; margin: 0 0 8px; color: var(--text-title); font-size: var(--fs-24); line-height: var(--lh-28); font-weight: var(--fw-medium); letter-spacing: -.72px; }
+.hero em { font-style: normal; font-weight: var(--fw-medium); }
+.lede { max-width: 62ch; margin: 0; color: var(--text-3); }
+.team-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.team-card { min-width: 0; display: grid; align-content: start; gap: 12px; padding: 20px; color: var(--text); background: var(--surface); border-radius: var(--r-card); box-shadow: var(--card-shadow); }
+.team-card:hover { color: var(--text); }
+.t-head { display: flex; align-items: center; gap: 12px; }
+.t-avatar { width: 36px; height: 36px; display: grid; place-items: center; flex: 0 0 36px; color: var(--chip-fg); background: var(--chip-dark); border-radius: 12px; box-shadow: inset 0 0 6px 1px rgb(255 255 255 / 45%); }
+.team-card.ds .t-avatar { background: var(--chip-sage); }
+.t-title { min-width: 0; flex: 1; display: grid; }
+.t-title h2 { margin: 0; color: var(--text); font-size: var(--fs-15-5); font-weight: var(--fw-medium); letter-spacing: -.25px; }
+.t-title small { color: var(--text-3); font-size: var(--fs-12); }
+.t-role { color: var(--text-3); font-size: var(--fs-11); letter-spacing: .04em; }
+.t-desc { margin: 0; color: var(--text-3); font-size: var(--fs-12-5); line-height: var(--lh-16); }
+.team-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.team-stats .s { min-width: 0; display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border-2); }
+.team-stats .l { color: var(--text-3); font-size: var(--fs-11); letter-spacing: .04em; }
+.team-stats .v { color: var(--text); font-size: var(--fs-22); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+.team-stats .v.hot { color: var(--warning-text); }
+.team-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.team-tag { padding: 2px 8px; color: var(--neutral-text); background: var(--neutral-bg); border-radius: var(--r-full); font-size: var(--fs-11); }
+.team-cta { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+.team-cta strong { font-weight: var(--fw-medium); }
+.team-cta .go { display: inline-flex; align-items: center; gap: 4px; color: var(--link); font-weight: var(--fw-medium); }
+.footer-help { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+.footer-help .tlink { min-height: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 800px) {
+  .switcher-body { margin-top: 28px; }
+  .team-cards { grid-template-columns: minmax(0, 400px); justify-content: center; }
+  .switcher-top { align-items: flex-start; }
+}

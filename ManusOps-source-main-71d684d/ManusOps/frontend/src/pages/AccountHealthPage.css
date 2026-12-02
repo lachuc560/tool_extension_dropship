@@ -1,0 +1,3 @@
+/* G2a: rủi ro chỉ nằm trong badge, hàng bảng giữ nền giấy trắng theo Aven. */
+.account-health-page .ui-table-wrap { max-height: min(640px, calc(100dvh - 350px)); }
+.health-reasons { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,5 @@
+Áp bộ giao diện trong thư mục này vào hệ thống hiện có. Đọc AI.md trước, rồi dùng aven.css nguyên xi.
+
+Không dựng lại sản phẩm Aven. Giữ data, route và nghiệp vụ của hệ đang có. Chỉ đổi chrome: nền giấy #f6f5f3, accent sage #7cd56e, sidebar 270px cùng màu nền, card trắng bo 20px với shadow xếp lớp, Inter 13px weight 400/500, nav active là pill xanh sage.
+
+Làm lần lượt: gắn CSS toàn cục, bọc shell, restyle từng màn theo recipe trong AI.md (stat strip, toolbar, board, s-card, modal, drawer). Không thêm theme thứ hai, không emoji, không gradient.

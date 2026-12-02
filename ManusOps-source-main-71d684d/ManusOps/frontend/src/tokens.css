@@ -1,0 +1,297 @@
+/* Token Aven: giữ tên cũ để các trang tiếp tục dùng chung nền trong khi chuyển G2. */
+:root {
+  color-scheme: light;
+
+  /* Nền và bề mặt */
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --surface-2: #f7f6f4;
+  --surface-hover: #f7f6f4;
+  --surface-selected: #eef6ea;
+  --surface-inverse: #343832;
+  --overlay: rgba(23,26,23,.29);
+
+  /* Viền */
+  --border: #e2e3e3;
+  --border-2: #ebebe8;
+  --border-3: #dedfdb;
+
+  /* Chữ */
+  --text: #171a17;
+  --text-2: #5c5e63;
+  --text-3: #6c716c;
+  --text-inverse: #ffffff;
+
+  /* Link, focus, nút chính */
+  --link: #2f6b28;
+  --link-hover: #265821;
+  --link-active: #1e4619;
+  --fill-brand: #7cd56e;
+  --fill-brand-hover: #6fc861;
+  --fill-brand-active: #62bb54;
+  --fill-brand-fg: #173812;
+
+  /* Trạng thái */
+  --success-fill: #24a450;
+  --success-bg: #e8f6e3;
+  --success-text: #1c7e37;
+  --success-border: #c9e5bf;
+  --warning-fill: #d89114;
+  --warning-bg: #faf1dc;
+  --warning-text: #94640e;
+  --warning-border: #e8d3a5;
+  --caution-bg: var(--warning-bg);
+  --caution-text: var(--warning-text);
+  --critical-fill: #ed4b38;
+  --critical-bg: #fceae6;
+  --critical-text: #d02713;
+  --critical-border: #fec9c0;
+  --info-fill: #427cff;
+  --info-bg: #eaf0ff;
+  --info-text: #175eff;
+  --info-border: #cbd8f7;
+
+  /* Màu nhận diện nguồn hàng (thương hiệu bên ngoài, không phải màu giao diện) */
+  --source-aliexpress: #e43225;
+  --source-amazon: #ff9900;
+  --source-walmart: #0071ce;
+  --source-zoro: #c32636;
+  --source-staples: #c51e2d;
+  --source-ebay: #3665f3;
+  --source-etsy: #f1641e;
+  --source-website: #5d6a7e;
+
+  /* Chữ nhỏ 400/500 giúp giữ nhịp đọc đồng nhất với mẫu Aven. */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --lh-16: 16px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+  --lh-28: 28px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 500;
+
+  /* Khoảng cách (lưới 4px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+
+  /* Bo góc và viền */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --r-full: 999px;
+
+  /* Bóng */
+  --shadow-100: 0 1px 0 rgb(26 26 26 / 7%);
+
+  /* Kích thước điều khiển */
+  --control-h: 32px;
+  --control-h-sm: 28px;
+  --control-h-lg: 38px;
+  --icon-btn: 32px;
+  --row-h: 44px;
+  --row-h-lg: 52px;
+  --nav-w: 270px;
+  --topbar-h: 64px;
+  --sandbox-h: 0px;
+  --page-w: 1600px;
+  --drawer-w: 480px;
+  --dialog-w: 460px;
+
+  --z-sticky: 10;
+  --z-backdrop: 30;
+  --z-bulk: 40;
+  --z-popover: 50;
+  --z-drawer: 70;
+  --z-dialog: 90;
+  --z-toast: 110;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur: 150ms;
+  --dur-slow: 200ms;
+
+  /* ===== Alias tên cũ (giữ cho trang chưa chuyển; xóa ở P8) ===== */
+  --canvas: var(--bg);
+  --canvas-subtle: var(--surface-2);
+  --surface-subtle: var(--surface-2);
+  --surface-pressed: var(--surface-selected);
+  --text-4: var(--text-3);
+  --border-strong: var(--border-3);
+  --border-soft: var(--border-2);
+
+  --accent: #7cd56e;
+  --accent-text: var(--link);
+  --accent-tint: #e8f6e3;
+  --accent-tint-2: #d7e6d3;
+
+  --green: var(--success-fill);
+  --green-tint: var(--success-bg);
+  --green-line: var(--success-border);
+
+  --amber: var(--warning-text);
+  --amber-fg: var(--warning-text);
+  --amber-tint: var(--warning-bg);
+
+  --rose: var(--critical-text);
+  --rose-strong: var(--critical-text);
+
+  --violet: var(--text-2);
+  --violet-tint: var(--surface-selected);
+
+  --font-code: var(--font-mono);
+  --font-base: var(--fs-13);
+  --font-compact: var(--fs-13);
+  --font-note: var(--fs-12);
+  --line-note: var(--lh-16);
+  --fs-22: 22px;
+
+
+  --shadow-1: var(--shadow-100);
+  --shadow-focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-color);
+  --scroll-shadow: rgb(0 0 0 / 12%);
+
+  /* Vai trò Aven bổ sung, không nhập stylesheet mẫu để tránh trùng lớp. */
+  --paper: #fbfbfa;
+  --surface-subdued: #f1f0ee;
+  --text-on-subdued: #676c67;
+  --text-selected-muted: #6c716c;
+  --fill-muted: #e9e8e6;
+  --fill-scope: #e6e5e3;
+  --icon-btn-bg: #eeedeb;
+  --text-title: #424242;
+  --accent-ink: #173812;
+  --nav-active-ink: #121212;
+  --nav-icon: #787979;
+  --focus-color: #40863a;
+  --focus: 2px solid var(--focus-color);
+  --fill-dark: #424242;
+  --fill-dark-fg: #ffffff;
+  --neutral-bg: #eff0ec;
+  --neutral-text: #696e68;
+  --note-bg: #eaf0ff;
+  --note-text: #2e60c8;
+  --chip-dark: #35343b;
+  --chip-green: #24a450;
+  --chip-sage: #6d9663;
+  --chip-fg: #eaf4e6;
+  /* Nét sáng của kit trên xanh/sage dưới 3:1; làm đậm nét và giữ nguyên màu nền. */
+  --chip-green-fg: #173812;
+  --chip-sage-fg: #173812;
+  --chip-light: #f7f7f7;
+  --stat-badge-bg: #e4f7c6;
+  --stat-badge-text: #4e7200;
+  --skeleton-bg: #ecebe8;
+  --skeleton-highlight: #f3f2f0;
+  --critical-button-border: #fec9c0;
+  --chart-bar-muted: #dfe9da;
+  --r-card: 20px;
+  --r-card-sm: 14px;
+  --r-dialog: 22px;
+  --r-control: 10px;
+  --card-shadow: 0 1px 1px rgba(0,0,0,.06), 0 3px 3px rgba(0,0,0,.06), 0 6px 6px rgba(0,0,0,.06), 0 12px 12px rgba(0,0,0,.04), 0 24px 24px rgba(0,0,0,.04);
+  --strip-shadow: 0 1px 1px -.5px rgba(0,0,0,.06), 0 3px 3px -1.5px rgba(0,0,0,.06), 0 6px 6px -3px rgba(0,0,0,.06), 0 12px 12px -6px rgba(0,0,0,.04), 0 24px 24px -12px rgba(0,0,0,.04);
+  --shadow-dialog: 0 24px 80px rgba(0,0,0,.2);
+  --shadow-drawer: 0 24px 80px rgba(0,0,0,.16);
+  --shadow-toast: 0 8px 24px rgba(0,0,0,.133);
+  --shadow-control: 0 2px 4px rgba(0,0,0,.024);
+  --shadow-segment: 0 1px 2px rgba(0,0,0,.08);
+  --fs-9: 9px;
+  --fs-12-5: 12.5px;
+  --fs-15-5: 15.5px;
+  --nav-w-collapsed: 72px;
+  --av-1: #7a90a8;
+  --av-1-fg: #171a17;
+  --av-2: #c4785a;
+  --av-2-fg: #171a17;
+  --av-3: #3d9a8c;
+  --av-3-fg: #171a17;
+  --av-4: #e08b7a;
+  --av-4-fg: #171a17;
+  --av-5: #6d7f55;
+  --av-5-fg: #080808;
+  --av-6: #4a6280;
+  --av-6-fg: #ffffff;
+  --av-7: #b57a5a;
+  --av-7-fg: #171a17;
+  --av-8: #5c7d6a;
+  --av-8-fg: #ffffff;
+  --av-9: #a45d5d;
+  --av-9-fg: #ffffff;
+  --av-10: #c4a36a;
+  --av-10-fg: #171a17;
+  --av-11: #3f6b55;
+  --av-11-fg: #ffffff;
+  --av-12: #5c5e63;
+  --av-12-fg: #ffffff;
+}
+
+/* Nền tối ấm giữ nguyên sage; chữ trạng thái sáng trên nền đậm để vẫn dễ đọc. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #151614;
+  --surface: #1f201e;
+  --surface-2: #282925;
+  --surface-hover: #282925;
+  --surface-selected: #293c25;
+  --surface-inverse: #343832;
+  --paper: #242522;
+  --surface-subdued: #292a26;
+  --text-on-subdued: #9a9c97;
+  --text-selected-muted: #a1a39e;
+  --fill-muted: #30312c;
+  --fill-scope: #353630;
+  --icon-btn-bg: #30312c;
+  --overlay: rgba(10,12,9,.64);
+  --border: #33342f;
+  --border-2: #30312c;
+  --border-3: #50534b;
+  --text: #ecebe8;
+  --text-title: #ecebe8;
+  --text-2: #b9bab5;
+  --text-3: #9a9c97;
+  --text-inverse: #ffffff;
+  --nav-icon: #9a9c97;
+  --link: #a5dc97;
+  --link-hover: #c0ecb6;
+  --link-active: #d3f2cc;
+  --focus-color: #7cd56e;
+  --fill-dark: #424242;
+  --fill-dark-fg: #ffffff;
+  --success-bg: #213b25;
+  --success-text: #9be3a5;
+  --success-border: #3d6442;
+  --warning-bg: #3b301c;
+  --warning-text: #f1cd82;
+  --warning-border: #6a5632;
+  --critical-bg: #422620;
+  --critical-text: #ffb0a1;
+  --critical-border: #765044;
+  --critical-button-border: #765044;
+  --info-bg: #25334f;
+  --info-text: #b3caff;
+  --info-border: #465a80;
+  --neutral-bg: #30322c;
+  --neutral-text: #c3c7bd;
+  --note-bg: #25334f;
+  --note-text: #b3caff;
+  --accent-tint: #213b25;
+  --accent-tint-2: #2a472d;
+  --stat-badge-bg: #304318;
+  --stat-badge-text: #c2e69a;
+  --chip-light: #30312c;
+  --skeleton-bg: #343630;
+  --skeleton-highlight: #40423b;
+  --chart-bar-muted: #3c5136;
+  --scroll-shadow: rgba(0,0,0,.5);
+  --shadow-100: 0 1px 0 rgba(0,0,0,.3);
+}

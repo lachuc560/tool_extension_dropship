@@ -1,0 +1,104 @@
+name: ebay-manager
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ebay-manager-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ebay}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-ebay_manager}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ebay} -d ${POSTGRES_DB:-ebay_manager}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    networks:
+      - app
+
+  redis:
+    image: redis:7-alpine
+    container_name: ebay-manager-redis
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    networks:
+      - app
+
+  api:
+    build:
+      context: .
+      dockerfile: src/EbayManager.Api/Dockerfile
+    container_name: ebay-manager-api
+    # Đủ thời gian để Hangfire hủy lượt kéo kho / quét keyword đang chạy và trả khóa trước khi bị giết (deploy).
+    stop_grace_period: 30s
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_CONNECTION: redis:6379
+      TOKEN_ENCRYPTION_KEY_PATH: /app/keys/token-encryption.key
+    volumes:
+      - ./keys:/app/keys
+      # Ảnh AI Studio (mockup ảnh chính, template, thư viện ảnh) — deploy không xóa (rsync --exclude=media/).
+      - ./media:/app/media
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: ebay-manager-web
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: ebay-manager-caddy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Set SITE_ADDRESS to the https hostname}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      - app
+
+networks:
+  app:
+
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:
+  caddy_config:

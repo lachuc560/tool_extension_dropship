@@ -1,0 +1,9 @@
+/* TrendCharts — biểu đồ đường doanh thu/lợi nhuận và cột đơn theo ngày (Tổng quan, Phân tích). Kiểu Aven, màu theo token. */
+.chart-body { min-height: 232px; display: grid; align-items: center; padding: 12px 16px 8px; }
+.chart-svg { width: 100%; min-height: 200px; overflow: visible; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.chart-hit { cursor: crosshair; }
+.chart-hit:hover { fill: var(--surface-selected); fill-opacity: 0.6; }
+.chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 14px; height: 0; border-top: 2px solid var(--text-title); }
+.legend-dot--profit { border-top: 1.5px dashed var(--success-text); }

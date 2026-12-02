@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ManusOps Crawler</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <div class="brand-copy">
+        <strong>ManusOps Crawler</strong>
+        <span>Nhập sản phẩm vào kho dùng chung</span>
+      </div>
+      <button id="refresh" class="icon-button" type="button" title="Đọc lại trang" aria-label="Đọc lại trang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" /></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="connection-row" aria-label="Trạng thái kết nối">
+        <span id="connectionDot" class="status-dot"></span>
+        <span id="connectionText">Chưa kiểm tra kết nối</span>
+        <button id="openSettings" class="text-button" type="button">Cấu hình</button>
+      </section>
+
+      <section class="workspace-section" aria-labelledby="workspaceTitle">
+        <div class="section-heading">
+          <div><span class="eyebrow">Bước 1</span><h1 id="workspaceTitle">Chọn kho sản phẩm</h1></div>
+        </div>
+        <div id="channelControl" class="segmented" role="radiogroup" aria-label="Kho sản phẩm">
+          <button type="button" data-channel="Dropship" role="radio" aria-checked="true">
+            <span class="segment-icon dropship-icon">D</span>
+            <span><strong>Dropship</strong><small>Thông số và biến thể</small></span>
+          </button>
+          <button type="button" data-channel="Pod" role="radio" aria-checked="false">
+            <span class="segment-icon pod-icon">P</span>
+            <span><strong>POD</strong><small>Ảnh và nội dung thiết kế</small></span>
+          </button>
+          <button type="button" data-channel="Csv" role="radio" aria-checked="false">
+            <span class="segment-icon dropship-icon">C</span>
+            <span><strong>Xuất CSV</strong><small>Đủ biến thể, giá, còn hàng</small></span>
+          </button>
+        </div>
+        <div id="podKindWrap" class="pod-types" hidden>
+          <span>Loại sản phẩm POD</span>
+          <div id="podKindControl" class="choice-row" role="radiogroup" aria-label="Loại POD">
+            <button type="button" data-pod-kind="TShirt2D" role="radio">Áo 2D</button>
+            <button type="button" data-pod-kind="TShirt3D" role="radio">Áo 3D</button>
+            <button type="button" data-pod-kind="Poster" role="radio">Poster</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-section" aria-labelledby="previewTitle">
+        <div class="section-heading compact">
+          <div><span class="eyebrow">Bước 2</span><h2 id="previewTitle">Kiểm tra dữ liệu trang</h2></div>
+          <span id="sourceBadge" class="source-badge" hidden><span class="source-logo"></span><span class="source-name"></span></span>
+        </div>
+
+        <div id="loadingPreview" class="preview-loading" aria-live="polite">
+          <span class="skeleton image-skeleton"></span>
+          <span class="loading-lines"><span class="skeleton"></span><span class="skeleton short"></span><span>Đang đọc trang sản phẩm…</span></span>
+        </div>
+
+        <article id="productPreview" class="product-preview" hidden>
+          <img id="productImage" alt="Ảnh sản phẩm đang crawl" />
+          <div class="product-copy">
+            <strong id="productTitle"></strong>
+            <span id="productPrice" class="product-price"></span>
+            <div class="capture-stats">
+              <span><b id="imageCount">0</b> ảnh</span>
+              <span><b id="specificCount">0</b> thuộc tính</span>
+              <span id="variantStat"><b id="variantCount">0</b> nhóm biến thể</span>
+            </div>
+          </div>
+        </article>
+
+        <div id="currencyNotice" class="notice warn" role="status" aria-live="polite" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.8 2.2 18a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.7 3.8a2 2 0 0 0-3.4 0Z" /></svg>
+          <div><span id="currencyNoticeText"></span><small id="currencyNoticeHint"></small></div>
+        </div>
+
+        <div id="previewError" class="notice error" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.8 2.2 18a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.7 3.8a2 2 0 0 0-3.4 0Z" /></svg>
+          <span id="previewErrorText"></span>
+        </div>
+      </section>
+
+      <section class="processing-note">
+        <div class="processing-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg></div>
+        <div><strong id="processingTitle">Server sẽ xử lý tiếp</strong><span id="processingText">Ảnh chuyển lên Cloudflare và AI chuẩn bị nội dung để nhân viên duyệt trong Kho sản phẩm.</span></div>
+      </section>
+
+      <button id="import" class="primary-action" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+        <span>Nhập vào kho Dropship</span>
+      </button>
+
+      <div id="status" class="result-status" role="status" aria-live="polite" hidden></div>
+      <a id="openProduct" class="open-product" href="#" target="_blank" rel="noreferrer" hidden><span id="openProductLabel">Mở sản phẩm trong kho</span> <span aria-hidden="true">→</span></a>
+
+      <details id="settingsPanel" class="settings-panel">
+        <summary>Cấu hình kết nối</summary>
+        <div class="settings-body">
+          <label>Địa chỉ hệ thống<input id="backendUrl" inputmode="url" placeholder="https://manusops.com" /></label>
+          <label>API key cá nhân<input id="apiKey" type="password" placeholder="emk_live_…" autocomplete="off" spellcheck="false" /></label>
+          <p>API key xác định nhân viên và team. Không chia sẻ key cho người khác.</p>
+          <div class="settings-actions">
+            <button id="test" type="button">Kiểm tra kết nối</button>
+            <button id="save" class="save-button" type="button">Lưu cấu hình</button>
+          </div>
+          <section class="terapeak-box" aria-labelledby="terapeakTitle">
+            <label class="terapeak-toggle">
+              <input id="terapeakEnabled" type="checkbox" />
+              <span><strong id="terapeakTitle">Tự tra Terapeak cho Sản phẩm trending</strong>
+              <small>Dùng tài khoản eBay đang đăng nhập trong Chrome này (tài khoản research). Mỗi phút nhận tối đa 3 keyword, cách nhau 10 giây; cần một tab eBay — chưa có thì extension mở tab ghim.</small></span>
+            </label>
+            <div class="terapeak-row">
+              <span id="terapeakStatus" class="terapeak-status">Đang tắt</span>
+              <button id="terapeakRun" type="button" class="text-button">Chạy ngay</button>
+            </div>
+          </section>
+          <section class="terapeak-box" aria-labelledby="importTitle">
+            <label class="terapeak-toggle">
+              <input id="importEnabled" type="checkbox" />
+              <span><strong id="importTitle">Tự nhập sản phẩm "Đã chọn" vào Kho nguồn</strong>
+              <small>Sản phẩm trending bạn bấm "Chọn" và đã có link Amazon / Walmart: extension mở trang trong tab nền, đọc như nút Import, nhập vào kho Dropship rồi đóng tab. Mỗi phút tối đa 2 sản phẩm. Gặp trang kiểm tra người thật thì dừng và báo ở đây.</small></span>
+            </label>
+            <div class="terapeak-row">
+              <span id="importStatus" class="terapeak-status">Đang bật</span>
+              <button id="importRun" type="button" class="text-button">Chạy ngay</button>
+            </div>
+          </section>
+        </div>
+      </details>
+    </main>
+    <script src="dist/popup.js"></script>
+  </body>
+</html>

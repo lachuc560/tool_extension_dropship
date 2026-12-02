@@ -1,0 +1,43 @@
+/* Team theo Aven: tab màn con, thẻ không viền, bảng giá markup giữ nguyên luồng. Nút sage là Lưu giá. */
+.settings-subnav { max-width: 100%; }
+.settings-subnav.ui-tabs--segmented { min-height: 36px; }
+.settings-subnav.ui-tabs--segmented .ui-tab { min-height: 32px; }
+.teams-create-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
+.teams-create-form input { flex: 1 1 220px; min-width: min(200px, 100%); }
+.teams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.teams-detail-list { display: grid; margin: 0; }
+.teams-detail-list > div { min-height: 36px; display: grid; grid-template-columns: minmax(100px, .8fr) minmax(0, 1.2fr); align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border-2); }
+.teams-detail-list dt { color: var(--text-3); font-size: 12px; }
+.teams-detail-list dd { min-width: 0; margin: 0; color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.teams-detail-actions { display: flex; gap: 8px; margin-top: 12px; }
+.team-pricing { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-2); }
+.team-pricing__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.team-pricing__heading h3 { margin: 0; color: var(--text); font-size: var(--fs-15-5); font-weight: var(--fw-medium); letter-spacing: -.25px; }
+.team-pricing__heading p { margin: 4px 0 0; color: var(--text-3); font-size: 12px; }
+.team-pricing__fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.team-pricing__fields label { min-width: 0; }
+.team-pricing__fields input { width: 100%; }
+.team-pricing__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.team-pricing__preview { color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.team-pricing .field-error { color: var(--critical-text); }
+.team-pricing__sources { margin-top: 12px; display: grid; gap: 8px; }
+.team-pricing__sources-note { margin: 0; color: var(--text-3); font-size: 12px; }
+.team-pricing__source-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
+.team-pricing__source-row input { width: 100%; min-width: 0; }
+.team-pricing__source-add { display: flex; gap: 8px; align-items: center; }
+.team-pricing__source-add > :first-child { flex: 1; min-width: 0; }
+.team-pricing__readonly dl { display: grid; gap: 4px; margin: 12px 0; }
+.team-pricing__readonly dl > div { display: flex; justify-content: space-between; gap: 12px; }
+.team-pricing__readonly dt { color: var(--text-3); font-size: 12px; }
+.team-pricing__readonly dd { margin: 0; color: var(--text); font-size: var(--fs-13); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.team-pricing__source-add .app-select-shell,
+.team-pricing__source-add .app-select,
+.team-pricing__fields .app-select-shell,
+.team-pricing__fields .app-select { width: 100%; min-width: 0; }
+
+@media (max-width: 640px) {
+  .team-pricing__fields,
+  .team-pricing__source-row { grid-template-columns: 1fr; }
+  .teams-detail-actions { flex-wrap: wrap; }
+  .teams-detail-actions .ui-btn { flex: 1 1 140px; }
+}

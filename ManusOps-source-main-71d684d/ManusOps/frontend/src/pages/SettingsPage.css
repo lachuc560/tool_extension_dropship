@@ -1,0 +1,33 @@
+/* Cài đặt theo Aven: chip 36, tab màn con, thẻ không viền. Nút sage duy nhất là Đổi mật khẩu; tạo khóa dùng nút tối. */
+.settings-subnav { max-width: 100%; }
+
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.settings-card { display: flex; gap: 12px; align-items: flex-start; }
+.settings-card__body { min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.settings-card__body h2 { margin: 0; color: var(--text); font-size: var(--fs-15-5); line-height: var(--lh-20); font-weight: var(--fw-medium); letter-spacing: -.25px; overflow-wrap: anywhere; }
+.settings-card__body p { margin: 0; color: var(--text-3); font-size: var(--fs-12-5); line-height: var(--lh-16); }
+.settings-card__kicker { color: var(--text-3); font-size: var(--fs-12-5); line-height: var(--lh-16); font-weight: var(--fw-medium); }
+.settings-card__body .inline-links a { min-height: 32px; display: inline-flex; align-items: center; }
+
+.settings-key-banner code { display: block; font-family: var(--font-mono); font-size: var(--fs-12); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.settings-key-banner__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-key-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
+.settings-key-form label { min-width: min(220px, 100%); flex: 1 1 220px; }
+.settings-key-form .app-select-shell,
+.settings-key-form .app-select { width: 100%; }
+.settings-readonly-note { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--text-3); font-size: var(--fs-12-5); line-height: var(--lh-16); }
+.settings-key-list { display: grid; gap: 0; margin: 12px 0 0; padding: 0; list-style: none; }
+.settings-key-row { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px; padding: 10px 16px; border-top: 1px solid var(--border-2); }
+.settings-key-row > div { min-width: 0; flex: 1 1 180px; }
+.settings-key-row p { margin: 2px 0 0; color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); overflow-wrap: anywhere; }
+.settings-key-row .ui-btn { flex: 0 0 auto; }
+.settings-password-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
+.settings-password-form__submit { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+
+@media (max-width: 900px) {
+  .settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .settings-password-form__submit .ui-btn,
+  .settings-key-form > .ui-btn { width: 100%; }
+}

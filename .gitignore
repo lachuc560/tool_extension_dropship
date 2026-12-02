@@ -1,0 +1,42 @@
+# =========================================================
+# Bảo vệ bí mật — TUYỆT ĐỐI không đẩy lên repo Public
+# =========================================================
+**/.env
+**/.env.local
+**/.env.*.local
+**/keys/*
+!**/keys/.gitkeep
+**/*.pem
+**/*.key
+**/*.pfx
+**/tools/csv-studio/data/
+
+# =========================================================
+# Build artifacts, dependencies, logs & runtime media
+# =========================================================
+**/node_modules/
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+*.log
+*.trx
+*.user
+*.suo
+*.swp
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/
+.agents/
+
+# Build output của Frontend & extension cũ (giữ nguyên csv-studio-extension/dist/)
+ManusOps-source-main-71d684d/ManusOps/frontend/dist/
+ManusOps-source-main-71d684d/ManusOps/frontend/dist-ssr/
+ManusOps-source-main-71d684d/ManusOps/extension/dist/
+ManusOps-source-main-71d684d/ManusOps/media/
+ManusOps-source-main-71d684d/ManusOps/src/EbayManager.Api/media/
+
+# Bản clone .git lồng bên trong (tránh lỗi git submodule; lịch sử gốc đã có ở _ban-giao-goc/ManusOps-git-history.bundle)
+ManusOps-source-main-71d684d/ManusOps-git/

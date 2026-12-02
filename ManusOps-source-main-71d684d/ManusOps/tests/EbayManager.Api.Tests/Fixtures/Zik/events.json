@@ -1,0 +1,42 @@
+{
+ "success": true,
+ "result": [
+  {
+   "trendingNiche": [
+    "iphone cover",
+    "New Years Eve",
+    "Home gym",
+    "Skin care",
+    "Hair style",
+    "Resistance Bands",
+    "Dumbells",
+    "Calendar",
+    "New year planner",
+    "Nails kit",
+    "Samsung Cover"
+   ],
+   "eventDate": "2026-01-01",
+   "eventName": "New Year Day",
+   "values": 0
+  },
+  {
+   "trendingNiche": [
+    "Love bracelet",
+    "LED Rose light flower",
+    "Rose teddy bear",
+    "Couple necklace",
+    "Lingerie",
+    "Heart necklace",
+    "photo picture frame",
+    "Massage oil",
+    "Valentine's day rose",
+    "valentines day gift",
+    "Love you necklace",
+    "Rose in glass"
+   ],
+   "eventDate": "2026-02-14",
+   "eventName": "Valentine's Day",
+   "values": 0
+  }
+ ]
+}

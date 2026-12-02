@@ -1,0 +1,159 @@
+/* Sản phẩm trending (ZIK) — chỉ bố cục đặc thù, còn lại dùng nền Aven trong src/ui. */
+.trend-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-20);
+  overflow-wrap: anywhere;
+}
+/* Dòng phụ ASIN · người bán một dòng (tên shop dài cắt …) để dòng bảng không cao thêm. */
+.trend-card .prod-title .cell-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trend-title:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.trend-fire { margin-left: 6px; vertical-align: 1px; }
+.trend-price { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.trend-price strong { color: var(--text); font-weight: var(--fw-medium); }
+.trend-loss { color: var(--critical-text); }
+.trend-unit { color: var(--text-2); font-weight: var(--fw-regular); font-size: var(--fs-12); }
+.trend-origin { display: flex; align-items: center; gap: 6px; color: var(--text); white-space: nowrap; }
+.trend-origin .trend-fire { margin-left: 0; }
+.trend-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+
+.trend-settings__form { display: grid; gap: 16px; padding-top: 8px; }
+.trend-settings__toggle { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); }
+.trend-settings__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.trend-settings__field { display: grid; gap: 6px; font-size: var(--fs-13); }
+.trend-settings__input { display: flex; align-items: center; gap: 6px; }
+.trend-settings__input input { flex: 1; min-width: 0; }
+.trend-settings__filters { display: grid; gap: 12px; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-3); }
+.trend-settings__filters legend { padding: 0 4px; color: var(--text); font-weight: var(--fw-medium); }
+.trend-settings__error { color: var(--critical-text); font-size: var(--fs-12); line-height: var(--lh-16); }
+.trend-settings__hint { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+.trend-settings__actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Phần 2: các tab Nên bán ngay / Keyword / Seller / AI agent. */
+.trend-views { margin-bottom: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.trend-views::-webkit-scrollbar { display: none; }
+.trend-views .ui-tab { flex: none; }
+.trend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.trend-grid__wide { grid-column: 1 / -1; }
+.trend-score { font-variant-numeric: tabular-nums; min-width: 30px; justify-content: center; }
+.trend-up { color: var(--success-text); font-variant-numeric: tabular-nums; }
+.trend-down { color: var(--critical-text); font-variant-numeric: tabular-nums; }
+.trend-reason { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; color: var(--text-2); }
+.trend-check { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-2); white-space: nowrap; }
+.trend-link { padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+.trend-link:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.trend-link:focus-visible { outline: var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.trend-rank-wrap { overflow-x: auto; }
+.trend-rank { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+.trend-rank th { padding: 8px 12px; color: var(--text-3); font-weight: var(--fw-medium); text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.trend-rank td.align-r { white-space: nowrap; }
+.trend-rank td { padding: 8px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.trend-rank tr:last-child td { border-bottom: 0; }
+.trend-rank .align-r { text-align: right; }
+.trend-rank__n { width: 28px; color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; }
+.trend-rank__kw { display: block; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-rank__actions { width: 1%; white-space: nowrap; }
+.trend-rank__actions > div { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+
+.trend-list { display: grid; margin: 0; padding: 4px 0; list-style: none; }
+.trend-list li { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 6px 16px; border-bottom: 1px solid var(--border-soft); }
+.trend-list li > * { min-width: 0; }
+.trend-list li > .ui-badge, .trend-list li > img, .trend-list li > .src-thumb, .trend-list li > .trend-rank__n, .trend-list li > .trend-up { flex: none; }
+.trend-list li:last-child { border-bottom: 0; }
+.trend-list img, .trend-list .src-thumb { flex: none; width: 36px; height: 36px; border-radius: var(--r-2); object-fit: cover; background: var(--surface-2); }
+.trend-list__body { display: grid; flex: 1; min-width: 0; }
+.trend-list__title { flex: 1; min-width: 0; overflow: hidden; color: var(--text); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+button.trend-list__title { display: block; text-align: left; }
+a.trend-list__title:hover { color: var(--link); text-decoration: underline; }
+.trend-list__body .cell-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-list__meta { flex: none; color: var(--text-2); font-size: var(--fs-12); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trend-list--products li { min-height: 52px; }
+
+.trend-events { display: grid; gap: 0; margin: 0; padding: 4px 0; list-style: none; }
+.trend-events li { display: grid; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border-soft); }
+.trend-events li:last-child { border-bottom: 0; }
+.trend-events__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.trend-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.trend-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--fs-12); cursor: pointer; }
+.trend-chip span { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.trend-chip.is-hot { border-color: var(--critical-border); }
+.trend-chip.is-hot span { color: var(--critical-text); }
+.trend-chip:hover { border-color: var(--text-3); }
+.trend-chip:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+.trend-chart { padding: 8px 16px 14px; }
+.trend-chart svg { display: block; width: 100%; height: auto; }
+.trend-chart__bar { fill: var(--chart-bar-muted); }
+.trend-chart__line { stroke: var(--accent); stroke-width: 2; }
+.trend-chart__tick { fill: var(--text-3); font-size: 11px; }
+.trend-chart__legend { display: flex; gap: 14px; color: var(--text-2); font-size: var(--fs-12); }
+.trend-chart__legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+.trend-chart__legend .is-bar::before { background: var(--chart-bar-muted); }
+.trend-chart__legend .is-line::before { height: 2px; vertical-align: 3px; background: var(--accent); }
+
+.trend-kw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.trend-kw > * { min-width: 0; }
+.trend-kw__head h3 { margin: 0 0 6px; font-size: var(--fs-15-5); }
+.trend-kw__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.trend-kw__reason { margin: 4px 0 0; color: var(--text-2); font-size: var(--fs-13); }
+.trend-kw__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+.trend-kw__stats div { display: grid; gap: 2px; }
+.trend-kw__stats dt { color: var(--text-3); font-size: var(--fs-12); }
+.trend-kw__stats dd { margin: 0; color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.trend-kw__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.trend-kw__title { margin: 6px 0 0; font-size: var(--fs-13); color: var(--text); }
+.trend-kw__runs { width: 100%; border-collapse: collapse; font-size: var(--fs-12); }
+.trend-kw__runs th, .trend-kw__runs td { padding: 5px 6px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+.trend-kw__runs .align-r { text-align: right; }
+.trend-kw .trend-list li { padding: 6px 0; }
+.trend-spark { display: block; width: 100%; height: 48px; }
+.trend-spark polyline { stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.trend-agent-form { display: flex; gap: 8px; padding: 8px 16px 12px; }
+.trend-agent-form input { flex: 1; min-width: 0; }
+.trend-key { display: block; margin: 4px 0; padding: 6px 8px; overflow-wrap: anywhere; background: var(--surface-2); border-radius: var(--r-2); font-size: var(--fs-12); user-select: all; }
+.trend-steps { display: grid; gap: 8px; margin: 0 0 12px; padding-left: 20px; color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-20); }
+
+@media (max-width: 1100px) {
+  .trend-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Màn hẹp: cột thao tác 3 nút không dính phải (sẽ đè cột sản phẩm) — bảng cuộn ngang, sản phẩm giữ đủ chỗ đọc. */
+@media (max-width: 760px) {
+  .trend-card .ui-table th.trend-actions-cell, .trend-card .ui-table td.trend-actions-cell,
+  .trend-card .ui-table th.sticky-r, .trend-card .ui-table td.sticky-r { position: static; box-shadow: none; }
+  .trend-card .prod-title { min-width: 220px; }
+  .trend-rank__kw { max-width: 180px; }
+  .trend-list li { flex-wrap: wrap; padding: 6px 12px; }
+  .trend-list .trend-list__title, .trend-list .trend-list__body { flex: 1 1 60%; }
+  .trend-list__meta { white-space: normal; }
+  /* Bảng xếp hạng keyword trên điện thoại: giữ Keyword / Điểm / Bán, các cột phụ xem trong chi tiết. */
+  .trend-rank th:nth-child(5), .trend-rank td:nth-child(5),
+  .trend-rank th:nth-child(6), .trend-rank td:nth-child(6),
+  .trend-rank th:nth-child(7), .trend-rank td:nth-child(7),
+  .trend-rank th:nth-child(8), .trend-rank td:nth-child(8) { display: none; }
+  .trend-rank__kw { white-space: normal; }
+  .trend-rank th, .trend-rank td { padding: 8px 6px; }
+  .trend-kw__stats { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .trend-settings__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Nhãn hàng Amazon (Prime / hết hàng) trong ô sản phẩm */
+.trend-stock { margin-left: 6px; vertical-align: 1px; }
+
+/* "Máy chủ đang làm": ba dòng trạng thái tự động */
+.trend-engine { display: grid; margin: 0; padding: 4px 0; }
+.trend-engine > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border-soft); }
+.trend-engine > div:last-child { border-bottom: 0; }
+.trend-engine dt { font-weight: var(--fw-medium); color: var(--text); }
+.trend-engine dd { display: grid; gap: 2px; margin: 0; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .trend-engine > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

@@ -1,0 +1,47 @@
+/* BulkPushPanel — chọn shop và tạo listing hàng loạt. Tách từ index.css ở P0 (2026-09-05); chỉ file trang này được sửa khi chuyển trang. */
+.bulk-push-panel { margin: 0 16px 16px; }
+.bulk-push-head { padding: 0 0 12px; background: transparent; border-radius: 0; }
+.bulk-result { margin-top: 8px; border: 1px solid var(--border); border-radius: var(--r-2); }
+.listing-equation { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 14px; color: var(--text-2); background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--r-3); font-size: var(--font-compact); }
+.listing-equation span { display: inline-flex; align-items: baseline; gap: 4px; }
+.listing-equation b { color: var(--text); font-size: var(--font-base); }
+.listing-equation > strong { color: var(--text-4); }
+.listing-equation .result { margin-left: auto; padding: 6px 10px; color: var(--accent-text); background: var(--accent-tint); border-radius: var(--r-2); font-weight: var(--fw-medium); }
+/* Bulk listing: khối chính sách theo từng cửa hàng đã chọn */
+.shop-target { display: grid; gap: 8px; margin-top: 10px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); }
+.shop-target > strong { font-size: var(--font-compact); }
+.shop-target > .muted, .shop-target > .danger-text { font-size: var(--font-note); }
+.shop-target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.shop-target-grid .app-select-shell, .shop-target-grid .app-select { width: 100%; }
+.shop-target-missing { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 6px 0 0; color: var(--amber-fg); font-size: var(--font-note); }
+.bulk-missing { display: grid; gap: 6px; margin: 0; padding: 10px 12px; list-style: none; color: var(--text-2); background: var(--amber-tint); border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--border)); border-radius: var(--r-2); font-size: var(--font-note); }
+.bulk-missing li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.bulk-missing strong { color: var(--text); }
+.bulk-missing a { color: var(--accent-text); }
+.bulk-shop-filters { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.bulk-shop-filters > label { display: grid; gap: 6px; min-width: 170px; flex: 1; }
+.bulk-shop-filters > label:first-child { flex: 2; min-width: 230px; }
+.bulk-shop-filters > .bulk-shop-active { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; white-space: nowrap; }
+.bulk-shop-filters input[type="checkbox"], .bulk-push-panel .ui-table input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+.bulk-hidden-selected { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--text-2); }
+.bulk-pair-results { min-width: 210px; display: grid; gap: 6px; max-height: 240px; overflow-y: auto; }
+.bulk-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bulk-pair > span:first-child { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bulk-pair .pill { flex-shrink: 0; }
+/* Đỏ nhạt chỉ nhắc bổ sung danh mục; không dùng trạng thái lỗi chặn tạo nháp. */
+.bulk-pair .pill.category-warn { color: var(--critical-text); background: var(--critical-bg); }
+.bulk-aspect-warning { margin: 0; padding: 10px 12px; color: var(--warning-text); background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: var(--r-2); font-size: var(--font-note); }
+.bulk-push-panel .shop-target { margin-top: 0; }
+@media (max-width: 767px) {
+  .bulk-shop-filters > label { min-width: 100%; }
+  .listing-equation { flex-wrap: wrap; }
+}
+
+.shop-pricing { display: grid; gap: 10px; margin: 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-2); min-width: 0; }
+.shop-pricing legend { padding: 0 6px; font-weight: var(--fw-medium); }
+.shop-pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 10px; }
+.shop-pricing-grid label { display: grid; gap: 6px; }
+.shop-pricing-grid .app-select-shell { width: 100%; }
+.shop-price-preview { margin: 0; color: var(--text-2); font-size: var(--font-compact); }
+.shop-pricing > .btn { justify-self: start; }
+@media (max-width: 767px) { .shop-pricing-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); } }

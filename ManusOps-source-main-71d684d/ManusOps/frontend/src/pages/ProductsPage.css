@@ -1,0 +1,50 @@
+/* Kho sản phẩm: gọn gàng, vừa 1440px không cuộn ngang, KPI không cắt chữ, tiền to rõ. */
+.products-page .ui-kpi-strip { min-height: 82px; }
+.products-page .ui-kpi { padding: 14px 16px; gap: 10px; }
+.products-page .ui-kpi__icon { width: 32px; height: 32px; flex-basis: 32px; }
+.products-page .ui-kpi__label-text { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+@media (max-width: 1180px) {
+  .products-page .ui-kpi-strip { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .products-page .ui-kpi::after { display: none; }
+}
+
+.products-bulk-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.products-bulk-panel__hint { flex-basis: 100%; color: var(--text-2); font-size: var(--fs-12); }
+.products-bulk-panel > input { width: min(100%, 260px); }
+.products-bulk-panel--job { align-items: flex-start; flex-direction: column; gap: 12px; }
+.products-bulk-panel--job p { margin: 0; color: var(--text-secondary, #616161); }
+
+.products-empty-actions { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+
+.products-page .ui-table { min-width: 960px; }
+.products-page .prod-title { min-width: 220px; max-width: 360px; display: flex; align-items: center; gap: 10px; }
+.products-page .prod-thumb-link { flex: 0 0 44px; width: 44px; height: 44px; display: block; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border-2); }
+.products-page .prod-thumb-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.products-page .prod-title__copy { min-width: 0; display: grid; gap: 2px; }
+.products-page .prod-title__name { font-size: var(--fs-13); line-height: 1.3; font-weight: var(--fw-medium); }
+.products-page .prod-title__name a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-title); text-decoration: none; }
+.products-page .prod-title__name a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.products-page .prod-title__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.products-page .prod-cat-chip { padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--text-2); font-family: var(--font-mono, monospace); font-size: 11px; }
+
+.products-page .prod-source-cell { display: grid; gap: 2px; }
+.products-page .prod-source-link { display: inline-flex; align-items: center; gap: 6px; max-width: 128px; color: var(--text-2); font-size: var(--fs-12); text-decoration: none; }
+.products-page .prod-source-link span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.products-page .prod-source-link:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.products-page .prod-source-dot { --source-color: var(--source-website, var(--accent)); }
+.products-page .source-identity { min-width: max-content; white-space: nowrap; }
+
+.product-assignee { display: inline-flex; align-items: center; gap: 6px; max-width: 120px; }
+.product-assignee__avatar { display: inline-grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2); font-size: 11px; font-weight: var(--fw-medium); }
+.product-assignee__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-12); }
+
+.product-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 136px; overflow-wrap: anywhere; }
+.products-page .product-tags .ui-badge { white-space: normal; overflow-wrap: anywhere; }
+
+.products-page .prod-price { font-size: 14px; font-weight: 600; color: var(--text-title); letter-spacing: -0.01em; }
+.products-page .prod-qty-zero { color: var(--critical-text); font-weight: var(--fw-medium); }
+
+.bulk-job-progress { width: 100%; height: 12px; accent-color: #303030; }
+.bulk-job-recent summary { cursor: pointer; font-weight: var(--fw-medium); }
+.bulk-job-recent button { display: block; margin-top: 8px; }
+.products-selection-note { flex-basis: 100%; font-size: 12px; }

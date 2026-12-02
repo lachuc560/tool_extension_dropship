@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "eBay Manager Importer",
+  "version": "0.12.0",
+  "description": "Crawl sản phẩm vào kho POD, Dropship hoặc trang Xuất CSV eBay; tùy chọn tự tra Terapeak cho trang Sản phẩm trending. Ảnh Cloudflare và nội dung AI xử lý trên server.",
+  "action": {
+    "default_title": "Import vào eBay Manager",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.walmart.com/*",
+    "https://*.aliexpress.com/*",
+    "https://www.amazon.com/*",
+    "https://www.amazon.co.uk/*",
+    "https://www.amazon.ca/*",
+    "https://www.zoro.com/*",
+    "https://www.staples.com/*",
+    "https://*.etsy.com/*",
+    "https://www.ebay.com/*",
+    "https://www.ebay.co.uk/*",
+    "https://www.ebay.ca/*",
+    "https://manusops.com/*"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.walmart.com/*",
+        "https://*.aliexpress.com/*",
+        "https://www.amazon.com/*",
+        "https://www.amazon.co.uk/*",
+        "https://www.amazon.ca/*",
+        "https://www.zoro.com/*",
+        "https://www.staples.com/*",
+        "https://*.etsy.com/*",
+        "https://www.ebay.com/*",
+        "https://www.ebay.co.uk/*",
+        "https://www.ebay.ca/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

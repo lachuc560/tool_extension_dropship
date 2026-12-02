@@ -1,0 +1,48 @@
+/* Chi tiết listing — P5 (2026-09-06, Shopify/Polaris). Chỉ bố cục đặc thù của trang, tiền tố `ld-`;
+ * mọi thứ khác dùng bộ nền `ui/`. Không dùng .snapshot-layout/.detail-list/.card-list/.stack-form cũ
+ * (khối "Legacy dùng chung" trong index.css, để xóa dần — xem HANDOFF-UI-SHOPIFY-20260905.md mục 5b). */
+.ld-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ld-hero { width: 100%; max-height: 420px; object-fit: contain; background: var(--surface-2); }
+.ld-hero--empty { min-height: 240px; background: var(--surface-2); }
+.ld-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.ld-kv { display: grid; margin: 0; }
+.ld-kv > div { display: grid; grid-template-columns: minmax(120px, .9fr) minmax(0, 1.1fr); align-items: start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-2); }
+.ld-kv > div:last-child { border-bottom: 0; }
+.ld-kv dt { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-20); }
+.ld-kv dd { min-width: 0; margin: 0; color: var(--text); font-weight: var(--fw-medium); text-align: right; overflow-wrap: anywhere; }
+
+.ld-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
+
+.ld-timeline { margin: 0; padding: 0; list-style: none; }
+.ld-timeline li { display: grid; gap: 4px; padding: 10px 16px; border-bottom: 1px solid var(--border-2); }
+.ld-timeline li:last-child { border-bottom: 0; }
+.ld-timeline strong { font-weight: var(--fw-medium); }
+.ld-timeline small { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.ld-timeline__meta { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 1300px) {
+  .ld-layout { grid-template-columns: 1fr; }
+}
+
+.ld-content { display: grid; gap: 12px; }
+.ld-content > p { margin: 0; }
+.ld-content > label { display: grid; gap: 6px; }
+.ld-content textarea { width: 100%; resize: vertical; min-height: 140px; }
+.ld-content > .ui-badge { justify-self: start; }
+.ld-images { border: 0; border-radius: var(--r-card-sm); background: var(--surface-2); min-width: 0; padding: 12px; }
+.ld-images legend { font-weight: 500; padding: 0 6px; }
+.ld-image-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-2); }
+.ld-image-row:last-child { border-bottom: 0; }
+.ld-image-row img { width: 68px; height: 68px; object-fit: contain; border-radius: var(--r-control); }
+.ld-image-row label { display: flex; align-items: center; gap: 6px; }
+.ld-image-row .ld-actions { margin-left: auto; }
+.ld-proposal { display: grid; gap: 12px; background: var(--surface-2); border-radius: var(--r-card-sm); padding: 16px; }
+.ld-proposal h3, .ld-proposal p { margin: 0; }
+.ld-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .ld-image-row .ld-actions { margin-left: 0; width: 100%; } }
+
+/* Chi tiết dài và ảnh theo shop co trong thẻ trước khi bảng bên trong cuộn. */
+.ld-layout > .ui-card, .ld-content, .ld-images, .ld-proposal { min-width: 0; }
+.ld-content input { min-width: 0; width: 100%; }
+.ld-hero { display: block; }

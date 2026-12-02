@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSV Studio Crawler</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-copy">
+        <strong>CSV Studio Crawler <small class="ver-badge">v1.4.3</small></strong>
+        <span id="pageHost">Trang đang mở</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="connection-row" aria-label="Trạng thái kết nối">
+        <span id="connectionDot" class="status-dot"></span>
+        <span id="connectionText">Chưa kết nối</span>
+        <button id="openSettings" class="text-button" type="button" aria-expanded="false" aria-controls="settings">Cấu hình</button>
+      </section>
+
+      <section class="card">
+        <h1>Crawl sản phẩm trên trang này</h1>
+        <p class="hint">Mở trang chi tiết một sản phẩm (chọn tiền tệ USD nếu có) rồi bấm nút. Bảng này giữ nguyên khi bạn chuyển tab và tự đổi theo trang đang xem. Lần đầu crawl một website, Chrome sẽ hỏi cho phép đọc trang đó.</p>
+        <button id="aiCrawl" class="primary-button" type="button">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="aiCrawlLabel">Crawl AI trang này</span>
+        </button>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="crawledWrap" hidden>
+          <h2>Đã cào được</h2>
+          <ul id="crawledList" class="crawled-list"></ul>
+        </div>
+        <a id="openDropship" class="link" target="_blank" rel="noopener" hidden>Mở trong Kho sản phẩm Dropship</a>
+        <a id="openTool" class="link" target="_blank" rel="noopener" hidden>Mở tool CSV Listing eBay</a>
+      </section>
+
+      <form id="settings" class="card" hidden novalidate>
+        <h2>Cấu hình kết nối</h2>
+        <label for="toolUrl">Địa chỉ tool</label>
+        <input id="toolUrl" type="url" placeholder="http://127.0.0.1:5173 hoặc https://tenmien.com" autocomplete="off" />
+        <label for="apiKey">Khóa crawl / API key</label>
+        <input id="apiKey" type="password" placeholder="emk_live_... hoặc csvk_..." autocomplete="off" />
+        <p class="hint">Dùng API key (emk_live_...) ở mục Cài đặt ManusOps, hoặc khóa csvk_... ở Tool lấy dữ liệu → Cài đặt.</p>
+        <p id="settingsError" class="field-error" role="alert" hidden></p>
+        <button id="save" class="primary-button" type="submit"><span class="spinner" aria-hidden="true"></span><span>Lưu và kiểm tra</span></button>
+      </form>
+    </main>
+    <script src="dist/popup.js"></script>
+  </body>
+</html>

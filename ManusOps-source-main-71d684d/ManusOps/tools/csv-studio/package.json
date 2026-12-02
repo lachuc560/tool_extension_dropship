@@ -1,0 +1,14 @@
+{
+  "name": "manusops-csv-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CSV Studio engine t?ch h?p n?i b? v?o ManusOps (ch? nh?n request t? ASP.NET Core API qua proxy n?i b?).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/studio-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

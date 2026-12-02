@@ -1,0 +1,143 @@
+/* G2a: chi tiết đơn theo tỷ lệ 1.7/1; thu về một cột dưới 1300px để nội dung không bị ép. */
+
+.od-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.od-col { min-width: 0; display: grid; gap: 12px; align-content: start; }
+.od-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.od-order-title { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.od-copy { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; border: 0; border-radius: var(--r-2); background: transparent; color: var(--text-2); cursor: pointer; }
+.od-copy:hover, .od-copy:focus-visible { background: var(--surface-2); color: var(--text); }
+.od-ad-badge { display: inline-flex; align-items: center; gap: 3px; color: var(--text-2); }
+.od-number { font-variant-numeric: tabular-nums; }
+.od-pad { padding: 16px; }
+.od-fine { margin: 8px 0 0; }
+
+/* Tiến trình 3 bước: đã trả → gửi → giao */
+.od-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+.od-steps li { position: relative; padding-top: 20px; font-size: var(--fs-12); line-height: var(--lh-16); }
+.od-steps li::before { content: ''; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: var(--border-3); }
+.od-steps li::after { content: ''; position: absolute; top: 0; left: 0; width: 12px; height: 12px; background: var(--surface); border: 2px solid var(--border-3); border-radius: var(--r-full); }
+.od-steps li.is-done::before { background: var(--fill-brand); }
+.od-steps li.is-done::after { background: var(--fill-brand); border-color: var(--fill-brand); }
+.od-steps b { display: block; color: var(--text); font-weight: var(--fw-medium); }
+.od-steps small { color: var(--text-2); }
+
+/* Sản phẩm trong đơn */
+.od-items { margin: 0; padding: 0; list-style: none; }
+.od-item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-2); }
+.od-item:last-child { border-bottom: 0; }
+.od-item img, .od-item__ph { width: 56px; height: 56px; display: grid; place-items: center; object-fit: cover; color: var(--text-3); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-2); }
+.od-item__copy { min-width: 0; display: grid; gap: 2px; }
+.od-item__copy strong { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.od-item__copy small { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.od-item__qty { color: var(--text-2); font-size: var(--fs-12); white-space: nowrap; }
+.od-item__total { min-width: 88px; text-align: right; font-weight: 500; white-space: nowrap; }
+
+/* Cặp nhãn – giá trị (cột bên); biến thể lưới 3 cột cho Giao hàng */
+.od-kv { display: grid; margin: 0; }
+.od-kv > div { display: grid; grid-template-columns: minmax(120px, .9fr) minmax(0, 1.1fr); align-items: start; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-2); }
+.od-kv > div:last-child { border-bottom: 0; }
+.od-kv dt { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-20); }
+.od-kv dd { min-width: 0; margin: 0; color: var(--text); font-weight: var(--fw-medium); text-align: right; overflow-wrap: anywhere; }
+.od-kv dd small { display: block; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-regular); }
+.od-kv--top { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--border-2); }
+
+/* Thanh toán */
+.od-pay { display: grid; gap: 4px; }
+/* Tiền phải đọc được ngay (Minsu 2026-09-25): chữ 14, số đậm vừa; tổng 15.5; Thực nhận 24. */
+.od-pay__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--fs-14); line-height: var(--lh-20); }
+.od-pay__value { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; text-align: right; }
+.od-pay__row--sub > span:first-child { color: var(--text-2); }
+.od-pay__row--total { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border-2); font-size: var(--fs-15-5); font-weight: var(--fw-medium); }
+.od-pay__row--earnings .od-pay__value { font-size: var(--fs-24); line-height: var(--lh-28); font-weight: var(--fw-medium); }
+.od-pay__row--neg .od-pay__value { color: var(--critical-text); }
+.od-fee-source, .od-estimate { display: block; color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-regular); }
+
+
+/* Task liên quan: TaskCard biến thể row trong cột hẹp hơn trang Công việc */
+.od-tasks { display: grid; }
+.od-tasks .task-item-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.od-tasks .task-item-row .task-item-footer { grid-column: 1 / -1; min-height: 0; padding-top: 0; }
+.od-tasks .task-item-row .task-item-meta { position: static; max-width: none; }
+.od-tasks, .od-tasks .task-item-row, .od-tasks .task-item-main, .od-tasks .task-item-copy, .od-tasks .task-item-footer { min-width: 0; max-width: 100%; }
+.od-tasks .task-item-footer { flex-wrap: wrap; gap: 6px 12px; }
+.od-tasks .task-source-link { max-width: 100%; }
+
+
+@media (max-width: 1300px) {
+  .od-layout { grid-template-columns: minmax(0, 1fr); }
+  .od-item { grid-template-columns: 56px minmax(0, 1fr); }
+  .od-item__qty, .od-item__total { grid-column: 2; text-align: left; }
+}
+@media (max-width: 600px) {
+  .od-pay__row { align-items: flex-start; }
+  .od-pay__row > span:first-child { max-width: 58%; }
+  .od-pay__value { max-width: 54%; overflow-wrap: anywhere; }
+}
+/* Chưa có số thì chữ thường, không in cỡ 22 của con số (O2). */
+.od-pay__missing { color: var(--text-3); font-size: var(--fs-13); line-height: var(--lh-20); }
+/* Chưa có phí / lợi nhuận: một dòng chờ thay nhiều dòng "Chưa có". */
+.od-pending { margin: 4px 0; color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-20); }
+.od-pending strong { color: var(--text); font-weight: var(--fw-medium); }
+/* OD.5: người nhận + địa chỉ như nhãn gửi hàng, đọc từ trên xuống để đối chiếu. */
+.od-address { display: grid; gap: 2px; font-style: normal; line-height: var(--lh-20); overflow-wrap: anywhere; }
+.od-address strong { font-weight: var(--fw-medium); }
+.od-address__note { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+.od-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: var(--fw-medium); cursor: pointer; }
+.od-kv dt small { display: block; color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+/* Chỉ còn một dòng tổng ở đầu khối (không ship/giảm giá): bỏ gạch + khoảng trên. */
+.od-pay > .od-pay__row--total:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* OD.6 Xử lý nội bộ: thanh bước bấm được, ghi chú cạnh nút sang bước kế, lịch sử gọn. */
+.od-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; }
+.od-flow__step > button, .od-flow__step > span { width: 100%; min-height: 32px; display: grid; place-items: center; padding: 0 4px; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface); color: var(--text-2); font: inherit; font-size: var(--fs-12-5, 12.5px); line-height: var(--lh-16); white-space: nowrap; }
+.od-flow__step > button { cursor: pointer; transition: background-color .12s ease, border-color .12s ease; }
+.od-flow__step > button:hover, .od-flow__step > button:focus-visible { border-color: var(--border-3); background: var(--surface-2); color: var(--text); }
+.od-flow__step.is-done > button, .od-flow__step.is-done > span { border-color: transparent; background: var(--surface-2); color: var(--text); }
+.od-flow__step.is-current > span { border-color: var(--fill-brand); background: var(--fill-brand); color: var(--fill-brand-fg); font-weight: var(--fw-medium); }
+.od-next { display: flex; gap: 8px; align-items: center; }
+.od-next input { flex: 1 1 auto; min-width: 0; }
+.od-next .ui-btn { flex: 0 0 auto; }
+.od-offflow { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.od-kv__control { align-items: center; }
+.od-kv__control dd { display: flex; justify-content: flex-end; }
+.od-kv__control .ant-select { max-width: 220px; text-align: left; }
+.od-history { display: grid; gap: 8px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--border-2); list-style: none; }
+.od-history li { display: grid; gap: 1px; font-size: var(--fs-13); line-height: var(--lh-20); }
+.od-history small { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+.od-history__error { margin: 12px 0 0; color: var(--text-3); font-size: var(--fs-12); }
+@media (max-width: 600px) {
+  .od-next { flex-wrap: wrap; }
+  .od-next .ui-btn { width: 100%; }
+}
+/* OD.8 Báo vấn đề cho Fulfillment: chọn một vấn đề → ghi chú nếu cần → Gửi; tùy chọn gói trong một dòng. */
+.od-issue__form { display: grid; gap: 16px; padding-top: 8px; }
+.od-issue__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+.od-issue__choices legend { margin-bottom: 8px; padding: 0; color: var(--text); font-weight: var(--fw-medium); }
+.od-issue__choice { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-3); border-radius: var(--r-control); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: var(--lh-20); text-align: left; cursor: pointer; transition: border-color .12s ease, background-color .12s ease; }
+.od-issue__choice:hover, .od-issue__choice:focus-visible { border-color: var(--text-2); }
+.od-issue__choice.is-on { border-color: var(--fill-brand); background: var(--fill-brand); color: var(--fill-brand-fg); font-weight: var(--fw-medium); }
+.od-issue__note { display: grid; gap: 6px; font-weight: var(--fw-medium); }
+.od-issue__note textarea { min-height: 76px; font-weight: var(--fw-regular); }
+.od-issue__note small { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-regular); }
+.od-issue__more summary { color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-20); cursor: pointer; }
+.od-issue__more summary strong { color: var(--text); font-weight: var(--fw-medium); }
+.od-issue__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.od-issue__grid label { display: grid; gap: 6px; font-size: var(--fs-13); }
+.od-issue__actions { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 600px) {
+  .od-issue__choices, .od-issue__grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* OD.9 Nhắn người mua ngay trên Chi tiết đơn: tin gần nhất, mẫu trả lời, ô soạn + Gửi. */
+.od-msg__form { display: grid; gap: 14px; padding-top: 8px; }
+.od-msg__thread { display: grid; gap: 8px; max-height: 44vh; overflow-y: auto; padding: 2px; }
+.od-msg__empty { margin: 0; color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-20); }
+.od-msg__bubble { max-width: 86%; display: grid; gap: 2px; padding: 8px 12px; border-radius: var(--r-card-sm); background: var(--surface-2); }
+.od-msg__bubble p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-13); line-height: var(--lh-20); }
+.od-msg__bubble small { color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); }
+.od-msg__bubble--out { justify-self: end; background: color-mix(in srgb, var(--fill-brand) 22%, var(--surface)); }
+.od-msg__full { justify-self: start; color: var(--link); font-size: var(--fs-12); }
+.od-msg__macros { display: flex; flex-wrap: wrap; gap: 6px; }
+.od-msg__macro { min-height: 32px; padding: 0 10px; border: 1px solid var(--border-3); border-radius: var(--r-full); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-12-5, 12.5px); cursor: pointer; }
+.od-msg__macro:hover, .od-msg__macro:focus-visible { border-color: var(--text-2); background: var(--surface-2); }
+.od-msg__compose textarea { min-height: 104px; }
+.od-msg__actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.od-msg__actions small { color: var(--text-3); font-size: var(--fs-12); }

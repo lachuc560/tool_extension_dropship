@@ -1,0 +1,29 @@
+/* Công việc theo Aven: dải số có icon, tab màn con, cột luồng không viền. Kiểu thẻ việc nằm ở tasks.css; trang chỉ đè phần nhìn. */
+.task-page { max-width: var(--page-w); }
+.task-scope { max-width: 100%; }
+.task-filter-select { min-width: min(160px, 100%); flex: 1 1 140px; }
+.task-filter-select .app-select-shell,
+.task-filter-select .app-select { width: 100%; min-width: 0; }
+.task-page .task-workflow-title { display: flex; align-items: flex-start; gap: 12px; }
+.task-page .task-workflow-title h2 { margin: 0; color: var(--text); font-size: var(--fs-15-5); font-weight: var(--fw-medium); letter-spacing: -.25px; }
+.task-page .task-flow { background: var(--fill-muted); border: 0; border-radius: 12px; }
+.task-page .task-flow-number,
+.task-page .task-flow.account-flow .task-flow-number { color: var(--text); background: var(--surface); font-weight: var(--fw-medium); }
+.task-page .task-board { min-width: 0; max-width: 100%; }
+.task-page .task-column { background: var(--fill-muted); border: 0; border-radius: 12px; }
+.task-page .task-column-done { background: #d7e6d3; }
+.task-page .task-column > header { background: transparent; border-bottom: 0; }
+.task-page .task-column > header > span:last-child,
+.task-page .task-item-title,
+.task-page .task-avatar,
+.task-page .task-deadline-late,
+.task-page .task-deadline-soon,
+.task-page .task-priority-urgent { font-weight: var(--fw-medium); }
+.task-page .task-column-empty { border: 0; background: transparent; color: var(--text-3); }
+.task-page .task-item { border: 0; border-radius: 14px; box-shadow: var(--card-shadow); }
+.task-page .task-item::before { width: 0; }
+.task-page .task-list-view { min-width: 0; max-width: 100%; overflow-x: auto; border: 0; border-radius: var(--r-card); box-shadow: var(--card-shadow); }
+.task-page .task-list-view > header { background: transparent; border-bottom: 1px solid var(--border-2); font-weight: var(--fw-regular); }
+@media (max-width: 680px) {
+  .task-page { padding-left: 0; padding-right: 0; }
+}

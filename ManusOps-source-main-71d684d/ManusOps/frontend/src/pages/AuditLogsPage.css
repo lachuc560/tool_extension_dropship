@@ -1,0 +1,8 @@
+/* Nhật ký theo Aven: thẻ bảng không viền, chữ 400/500, mã hành động là chip nhỏ. */
+.audit-filter-select { min-width: min(150px, 100%); flex: 1 1 140px; color: var(--text-2); font-size: var(--fs-12); font-weight: var(--fw-medium); }
+.audit-filter-select .app-select-shell,
+.audit-filter-select .app-select { width: 100%; min-width: 0; }
+.audit-code { display: block; width: max-content; max-width: 100%; margin-top: 2px; color: var(--text-2); background: var(--surface-2); padding: 1px 5px; border-radius: var(--r-1); font-family: var(--font-mono); font-size: var(--fs-11); overflow-wrap: anywhere; }
+.audit-details { position: relative; min-width: 0; }
+.audit-details summary { min-height: 32px; display: inline-flex; align-items: center; color: var(--link); font-size: var(--fs-12); font-weight: var(--fw-medium); cursor: pointer; }
+.audit-details pre { max-width: min(420px, 100%); max-height: 180px; overflow: auto; margin: 7px 0 0; padding: 9px; color: var(--text-2); background: var(--surface-2); border: 0; border-radius: var(--r-control); font: var(--fw-regular) var(--fs-12)/var(--lh-16) var(--font-mono); white-space: pre-wrap; word-break: break-word; }

@@ -1,0 +1,12 @@
+/* Tài chính (Settlement · Lãi/lỗ · Giá vốn · Số dư & Payout) — P3 giao diện Shopify (2026-09-05). Chỉ bố cục đặc thù của trang, tiền tố .finance-; phần chung dùng component ui/. */
+.finance-store-select { min-width: 180px; }
+.finance-match-select { min-width: 200px; }
+.finance-cogs-input { width: 104px; }
+.finance-strong { font-weight: var(--fw-medium); }
+.finance-date { white-space: nowrap; }
+.finance-note { margin: 0; padding: 12px 16px; border-top: 1px solid var(--border-2); }
+.finance-kpi-text { font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); color: var(--text-2); }
+/* Dòng "Chi phí cửa hàng" khi nhóm theo kênh: khoản cấp cửa hàng, không thuộc kênh nào */
+.ui-table tbody tr.pnl-store-charge-row td, .ui-table tbody tr.pnl-store-charge-row:hover td { color: var(--text-2); background: var(--surface-2); font-style: italic; }
+.finance-field { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); font-size: var(--fs-13); white-space: nowrap; }
+.finance-page .ui-table td:first-child > strong { white-space: nowrap; }

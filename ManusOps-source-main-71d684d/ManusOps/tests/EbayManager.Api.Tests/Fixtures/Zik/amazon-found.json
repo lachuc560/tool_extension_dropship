@@ -1,0 +1,21 @@
+{
+ "result": {
+  "data": {
+   "similiar": true,
+   "price": 5.99,
+   "outOfStock": true,
+   "pictureUrl": "https://m.media-amazon.com/images/I/7151F1gOQQL.__AC_SY445_SX342_QL70_FMwebp_.jpg",
+   "asin": "B0CCHFCN3V",
+   "title": "Outdoor Waterproof Solar Street Lights - 3 Intelligent Lighting Modes, Housewarming Gift Solar Parking Lot Lights Dusk to Dawn, Solar Flood Light Wide Angle Motion Sensor for Garden Yard Patio",
+   "totalReviews": 1,
+   "rating": 5,
+   "isPrime": false,
+   "amazonSite": "US",
+   "profit": 5.7414000000000005,
+   "roi": 95.84974958263774,
+   "profitMarginPercentage": 41.03931379556827
+  },
+  "message": "success"
+ },
+ "success": true
+}

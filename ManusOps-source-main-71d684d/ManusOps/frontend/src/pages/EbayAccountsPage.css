@@ -1,0 +1,37 @@
+/* Cửa hàng eBay. Tách từ index.css ở P0 (2026-09-05); chuyển sang bộ nền Shopify ở P6 (2026-09-06). */
+.order-cell { min-width: 0; display: grid; gap: 2px; }
+.store-name-cell { min-width: 240px; padding: 4px 0; }
+.store-name-cell > strong { display: inline-flex; align-items: center; gap: 4px; }
+.store-row-error { display: block; max-width: 220px; margin-top: 4px; overflow: hidden; color: var(--warning-text); text-overflow: ellipsis; white-space: nowrap; }
+.sync-cell { display: grid; gap: 4px; min-width: 200px; }
+.sync-health { display: flex; flex-wrap: wrap; gap: 4px; }
+.sync-now { justify-self: start; }
+.date-cell { min-width: 108px; white-space: nowrap; }
+.date-cell small { white-space: normal; }
+
+.store-connect-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.store-connect-fields .app-select-shell, .store-connect-fields .app-select { min-width: 260px; }
+@media (max-width: 640px) {
+  .store-connect-fields { display: grid; gap: 12px; }
+  .store-connect-fields .app-select-shell, .store-connect-fields .app-select { min-width: 0; width: 100%; }
+}
+/* Ô chọn "mở ở hồ sơ khác" có dòng giải thích dài nên căn theo mép trên, không căn giữa. */
+.store-connect-check { align-items: flex-start; margin-top: 8px; }
+.store-connect-check input { margin-top: 4px; }
+.store-connect-check small { display: block; margin-top: 2px; font-weight: var(--fw-regular); }
+.store-hold { color: var(--warning-text); font-weight: var(--fw-medium); }
+/* Sáu ô trên một hàng bị cắt số tiền ở 1440. Ba cột cho số đọc hết; nền vẫn xếp 2 rồi 1 khi hẹp. */
+.store-kpis.ui-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .store-kpis .ui-kpi:nth-child(3n)::after { display: none; }
+}
+@media (max-width: 899px) {
+  .store-kpis.ui-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .store-kpis.ui-kpi-strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+.store-auth-url { width: 100%; margin-bottom: 10px; font-family: var(--font-mono); font-size: var(--fs-12); }
+.store-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.store-funds-sub { white-space: nowrap; }

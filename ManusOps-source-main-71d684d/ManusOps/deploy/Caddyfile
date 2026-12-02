@@ -1,0 +1,27 @@
+{$SITE_ADDRESS} {
+    encode gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        -Server
+    }
+    reverse_proxy web:80 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+    }
+}
+
+# Manuswork (app nội bộ, tên kỹ thuật so-viec): chạy ngoài Docker trên máy chủ, cổng 4780.
+# Khối này phải nằm trong repo: deploy.sh rsync --delete sẽ ghi đè Caddyfile trên VPS.
+viec.manusops.com {
+    encode zstd gzip
+    header Strict-Transport-Security "max-age=31536000"
+    reverse_proxy 172.18.0.1:4780 {
+        flush_interval -1
+    }
+}

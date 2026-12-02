@@ -1,0 +1,35 @@
+{
+ "success": true,
+ "result": [
+  {
+   "keywords": "white poly mailers",
+   "salesEarning": 48814,
+   "currencySymbol": null,
+   "isFire": true
+  },
+  {
+   "keywords": "java coffee beans",
+   "salesEarning": 81942,
+   "currencySymbol": null,
+   "isFire": true
+  },
+  {
+   "keywords": "Cat Tree Tower Condo",
+   "salesEarning": 18145,
+   "currencySymbol": null,
+   "isFire": true
+  },
+  {
+   "keywords": "SHOE Organizer Storage",
+   "salesEarning": 20030,
+   "currencySymbol": null,
+   "isFire": false
+  },
+  {
+   "keywords": "portable burner stove",
+   "salesEarning": 14432,
+   "currencySymbol": null,
+   "isFire": false
+  }
+ ]
+}

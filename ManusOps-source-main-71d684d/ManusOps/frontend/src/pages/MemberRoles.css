@@ -1,0 +1,25 @@
+/* Thẻ 4 vai trò + editor đổi vai trò trong bảng thành viên. */
+.staff-roles.ui-card { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
+.staff-role { min-width: 0; padding: 14px 16px; border-inline-end: 1px solid var(--border-2); }
+.staff-role:last-child { border-inline-end: 0; }
+.staff-role header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
+.staff-role h2 { margin: 0; font-size: 14px; font-weight: var(--fw-medium); }
+.staff-role ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.staff-role li { display: flex; align-items: flex-start; gap: 6px; color: var(--text-2); font-size: 12px; line-height: 17px; }
+.staff-role li svg { flex: 0 0 auto; margin-top: 2px; color: var(--success-fill); }
+.staff-role p { margin: 5px 0 0 19px; color: var(--text-3); font-size: 12px; line-height: 17px; }
+.staff-role-editor { display: grid; gap: 5px; width: max-content; max-width: 260px; }
+.staff-role-editor .app-select { min-width: 145px; }
+.staff-role-editor label { display: grid; gap: 4px; }
+.staff-role-editor .field-error { white-space: normal; }
+.staff-roles-toggle { display: flex; justify-content: flex-end; margin: -8px 4px 8px 0; }
+@media (max-width: 1180px) {
+  .staff-roles.ui-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-role:nth-child(2) { border-inline-end: 0; }
+  .staff-role:nth-child(-n+2) { border-bottom: 1px solid var(--border-2); }
+}
+@media (max-width: 767px) {
+  .staff-roles.ui-card { grid-template-columns: 1fr; }
+  .staff-role { border-inline-end: 0; border-bottom: 1px solid var(--border-2); }
+  .staff-role:last-child { border-bottom: 0; }
+}

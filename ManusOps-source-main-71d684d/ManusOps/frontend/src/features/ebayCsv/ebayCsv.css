@@ -1,0 +1,76 @@
+/* Xuất CSV eBay. Màu và viền lấy từ tokens.css, không định nghĩa màu riêng. */
+.csv-stack { display: grid; gap: 16px; min-width: 0; }
+.csv-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.csv-hint { color: var(--text-2); font-size: 13px; }
+.csv-over { color: var(--critical-text); font-size: 13px; }
+.csv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.csv-fieldset { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.csv-drop { display: grid; justify-items: center; gap: 6px; padding: 32px 16px; text-align: center; cursor: pointer; border: 1px dashed var(--border); border-radius: 8px; }
+.csv-drop:hover, .csv-drop.is-over { background: var(--surface-hover); }
+.csv-drop:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.csv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.csv-field { display: grid; align-content: start; gap: 6px; min-width: 0; margin-top: 12px; }
+.csv-grid .csv-field { margin-top: 0; }
+.csv-field > span { font-size: 13px; font-weight: 550; }
+.csv-field input, .csv-field textarea { width: 100%; min-width: 0; }
+
+.csv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.csv-tags li { padding: 2px 10px; font-size: 13px; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 999px; }
+
+.csv-issues { display: grid; gap: 4px; margin: 8px 0; padding: 0; list-style: none; font-size: 14px; }
+.csv-issue--error { color: var(--critical-text); }
+.csv-issue--warn { color: var(--warning-text); }
+
+.csv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.csv-search { flex: 1 1 240px; min-width: 0; }
+.csv-row { cursor: pointer; }
+.csv-row:hover { background: var(--surface-hover); }
+.csv-row-title { display: block; max-width: 44ch; padding: 0; overflow: hidden; color: var(--text); font: inherit; font-weight: 550; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; background: none; border: 0; }
+.csv-row-title:hover { color: var(--link); text-decoration: underline; }
+.csv-row-issue { max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.drawer.csv-drawer { width: min(860px, 100vw); }
+.csv-drawer-body { gap: 24px; }
+.csv-drawer-body > section { display: grid; gap: 8px; min-width: 0; }
+.csv-drawer-body h3 { margin: 0; font-size: 15px; font-weight: 650; }
+.csv-drawer-body h4 { margin: 8px 0 0; font-size: 13px; font-weight: 650; }
+.csv-drawer-body p { margin: 0; }
+
+.csv-preview { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.csv-preview img, .csv-preview-empty { width: 140px; height: 140px; object-fit: contain; background: var(--surface-hover); border-radius: 6px; }
+.csv-preview-empty { display: grid; place-items: center; color: var(--text-2); font-size: 13px; }
+.csv-preview-title { font-size: 16px; font-weight: 600; }
+.csv-preview-price { margin: 4px 0 !important; font-size: 20px; font-weight: 650; }
+.csv-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 16px; margin: 0; font-size: 13px; }
+.csv-specs div { display: flex; gap: 6px; min-width: 0; }
+.csv-specs dt { flex: none; color: var(--text-2); }
+.csv-specs dd { margin: 0; overflow-wrap: anywhere; }
+
+.csv-options { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.csv-options li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.csv-options li.is-active { background: var(--surface-selected); }
+.csv-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.csv-compare > div { padding: 10px 12px; font-size: 13px; white-space: pre-wrap; border: 1px solid var(--border); border-radius: 8px; }
+
+.csv-scroll { max-width: 100%; overflow-x: auto; }
+.csv-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.csv-table th, .csv-table td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.csv-table th { font-weight: 600; white-space: nowrap; }
+
+.csv-maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.csv-map { display: grid; gap: 4px; max-height: 320px; margin: 6px 0 0; padding: 0 4px 0 0; overflow-y: auto; list-style: none; }
+.csv-map li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8px; font-size: 13px; }
+.csv-map input { width: 100%; min-width: 0; }
+.csv-map input[aria-invalid='true'] { border-color: var(--critical-fill); }
+.csv-price { width: 90px; }
+
+.csv-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.csv-gallery li { display: grid; justify-items: start; gap: 2px; }
+.csv-gallery img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--surface-hover); border-radius: 6px; }
+.csv-more summary { cursor: pointer; font-size: 13px; font-weight: 550; }
+
+@media (max-width: 560px) {
+  .csv-preview { grid-template-columns: 1fr; }
+}

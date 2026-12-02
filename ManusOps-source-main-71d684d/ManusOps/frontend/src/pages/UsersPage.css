@@ -1,0 +1,9 @@
+/* Thành viên theo Aven: tab màn con, thẻ vai trò kẻ mảnh, bảng trong thẻ. */
+.settings-subnav { max-width: 100%; }
+.settings-subnav.ui-tabs--segmented { min-height: 36px; }
+.settings-subnav.ui-tabs--segmented .ui-tab { min-height: 32px; }
+.users-create-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
+.users-create-form .app-select-shell,
+.users-create-form .app-select { width: 100%; }
+.users-create-form__submit { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+.staff-coverage { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--border-2); color: var(--text-2); font-size: 13px; line-height: 18px; }

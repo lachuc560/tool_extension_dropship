@@ -1,0 +1,6 @@
+/* Giữ drawer hướng dẫn và focus trap; phần nội dung dùng nhịp mục 8px của popover Aven. */
+.info-drawer { width: min(380px, calc(100vw - 20px)); }
+.id-body { display: grid; gap: 8px; }
+.id-body section { padding: 12px; background: var(--surface-2); border-radius: 8px; }
+.id-body h3 { margin: 0 0 4px; color: var(--text-title); font-size: 13px; font-weight: 500; }
+.id-body p { margin: 0; color: var(--text-3); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }

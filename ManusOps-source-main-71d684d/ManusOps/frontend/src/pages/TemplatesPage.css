@@ -1,0 +1,13 @@
+/* Mẫu listing. Tách từ index.css ở P0 (2026-09-05); chỉ file trang này được sửa khi chuyển trang.
+ * P5 (2026-09-06): chuyển sang bộ nền Shopify — bỏ tint tím riêng của trang (rule 2.2: một thang xám,
+ * không tint tùy hứng); Loại POD và Trạng thái dùng Badge tone chuẩn. Form tạo/sửa không dùng
+ * .form-grid/.stack-form cũ (khối "Legacy dùng chung" trong index.css, để xóa dần). */
+.templates-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+.templates-pattern-cell { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Trường dài co trong thẻ và giữ vùng bấm đủ rộng ở màn hẹp. */
+.templates-form-grid > label { min-width: 0; }
+.templates-page form > label { display: grid; gap: 6px; min-width: 0; margin-top: 12px; }
+.templates-page form > label input, .templates-page form > label textarea { width: 100%; min-width: 0; }
+.templates-page form > label.check-row { display: flex; align-items: center; }
+.templates-page form > label.check-row input { width: auto; }

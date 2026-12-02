@@ -1,0 +1,370 @@
+[
+ {
+  "source_site": "oglmove.com",
+  "source_url": "https://oglmove.com/products/demo-ribbed-tank",
+  "source_product_id": "demo-1",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Move",
+  "title": "Demo Ribbed Seamless Tank Top",
+  "breadcrumb": [
+   "Women",
+   "Tops"
+  ],
+  "department": "Women",
+  "description_text": "Soft ribbed tank for training and daily wear.\nFitted through the body.",
+  "attributes": {
+   "material": "Nylon, Spandex",
+   "fit": "Fitted",
+   "care": "Machine wash cold",
+   "country_of_origin": null,
+   "dimensions": null
+  },
+  "images": [
+   "https://images.example.com/demo/tank-1.jpg",
+   "https://images.example.com/demo/tank-2.jpg",
+   "https://images.example.com/demo/tank-3.jpg"
+  ],
+  "options": [
+   "Size",
+   "Color"
+  ],
+  "variants": [
+   {
+    "sku": "T1",
+    "size": "S",
+    "color": "Black",
+    "price": 38,
+    "compare_at_price": 48,
+    "currency": "USD",
+    "in_stock": true,
+    "stock_qty": null,
+    "upc": null,
+    "image": "https://images.example.com/demo/tank-black.jpg"
+   },
+   {
+    "sku": "T2",
+    "size": "M",
+    "color": "Black",
+    "price": 38,
+    "compare_at_price": 48,
+    "currency": "USD",
+    "in_stock": true,
+    "stock_qty": null,
+    "upc": null,
+    "image": "https://images.example.com/demo/tank-black.jpg"
+   },
+   {
+    "sku": "T3",
+    "size": "L",
+    "color": "Black",
+    "price": 38,
+    "compare_at_price": 48,
+    "currency": "USD",
+    "in_stock": false,
+    "stock_qty": 0,
+    "upc": null,
+    "image": "https://images.example.com/demo/tank-black.jpg"
+   },
+   {
+    "sku": "T4",
+    "size": "S",
+    "color": "Sand",
+    "price": 42,
+    "compare_at_price": null,
+    "currency": "USD",
+    "in_stock": true,
+    "stock_qty": null,
+    "upc": "012345678905",
+    "image": "https://images.example.com/demo/tank-sand.jpg"
+   }
+  ],
+  "flags": {
+   "personalized": false,
+   "made_to_order": false,
+   "final_sale": false
+  },
+  "shipping_note": null,
+  "return_note": null
+ },
+ {
+  "source_site": "oglmove.com",
+  "source_url": "https://oglmove.com/products/demo-flared-legging",
+  "source_product_id": "demo-2",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Move",
+  "title": "Demo High Waisted Flared Yoga Legging With Crossover Waistband And Hidden Pocket For Women Everyday Wear",
+  "breadcrumb": [
+   "Women",
+   "Bottoms",
+   "Leggings"
+  ],
+  "department": "Women",
+  "description_text": "Flared legging with a crossover waistband.",
+  "attributes": {
+   "material": "Polyester",
+   "fit": "Slim",
+   "care": null,
+   "country_of_origin": "Vietnam",
+   "dimensions": null
+  },
+  "images": [
+   "https://images.example.com/demo/legging-1.jpg"
+  ],
+  "options": [
+   "Size"
+  ],
+  "variants": [
+   {
+    "size": "XS",
+    "color": null,
+    "price": 58,
+    "currency": "USD",
+    "in_stock": true
+   },
+   {
+    "size": "S",
+    "color": null,
+    "price": 58,
+    "currency": "USD",
+    "in_stock": true
+   }
+  ],
+  "flags": {
+   "personalized": false,
+   "made_to_order": false,
+   "final_sale": true
+  }
+ },
+ {
+  "source_site": "azazie.com",
+  "source_url": "https://www.azazie.com/products/demo-chiffon-dress",
+  "source_product_id": "demo-3",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Bridal",
+  "title": "Demo Chiffon A-Line Bridesmaid Dress",
+  "breadcrumb": [
+   "Dresses",
+   "Bridesmaid"
+  ],
+  "department": "Women",
+  "description_text": "A-line chiffon dress with a V neckline.",
+  "attributes": {
+   "material": "Chiffon",
+   "fit": null,
+   "care": "Dry clean",
+   "country_of_origin": null,
+   "dimensions": null
+  },
+  "images": [
+   "https://images.example.com/demo/dress-1.jpg",
+   "https://images.example.com/demo/dress-2.jpg"
+  ],
+  "options": [
+   "Size",
+   "Color"
+  ],
+  "variants": [
+   {
+    "size": "A2",
+    "color": "Dusty Rose",
+    "price": 129,
+    "currency": "USD",
+    "in_stock": true,
+    "image": "https://images.example.com/demo/dress-rose.jpg"
+   },
+   {
+    "size": "A4",
+    "color": "Dusty Rose",
+    "price": 129,
+    "currency": "USD",
+    "in_stock": true,
+    "image": "https://images.example.com/demo/dress-rose.jpg"
+   }
+  ],
+  "flags": {
+   "personalized": false,
+   "made_to_order": true,
+   "final_sale": false
+  }
+ },
+ {
+  "source_site": "prana.com",
+  "source_url": "https://www.prana.com/p/demo-trail-short",
+  "source_product_id": "demo-4",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Trail",
+  "title": "Demo Trail Short 9 Inch",
+  "breadcrumb": [
+   "Men",
+   "Shorts"
+  ],
+  "department": "Men",
+  "description_text": "Stretch short for hiking.",
+  "attributes": {
+   "material": "Recycled Nylon",
+   "fit": "Regular",
+   "care": "Machine wash",
+   "country_of_origin": null,
+   "dimensions": null
+  },
+  "images": [
+   "https://images.example.com/demo/short-1.jpg"
+  ],
+  "options": [
+   "Size"
+  ],
+  "variants": [
+   {
+    "size": "32",
+    "color": "Charcoal",
+    "price": 79,
+    "currency": "USD",
+    "in_stock": true,
+    "upc": "012345678912"
+   }
+  ],
+  "flags": {}
+ },
+ {
+  "source_site": "prana.com",
+  "source_url": "https://www.prana.com/p/demo-missing-data",
+  "source_product_id": "demo-5",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": null,
+  "title": "Demo Jacket Missing Data",
+  "breadcrumb": [
+   "Women",
+   "Jackets"
+  ],
+  "department": null,
+  "description_text": null,
+  "attributes": {},
+  "images": [],
+  "options": [
+   "Size"
+  ],
+  "variants": [
+   {
+    "size": "M",
+    "color": null,
+    "price": null,
+    "currency": "USD",
+    "in_stock": true
+   }
+  ],
+  "flags": {}
+ },
+ {
+  "source_site": "eileenfisher.com",
+  "source_url": "https://www.eileenfisher.com/demo-linen-shirt",
+  "source_product_id": "demo-6",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Linen",
+  "title": "Demo Linen Boxy Shirt",
+  "breadcrumb": [
+   "Women",
+   "Tops",
+   "Shirts"
+  ],
+  "department": "Women",
+  "description_text": "Boxy shirt in washed linen.",
+  "attributes": {
+   "material": "Linen",
+   "fit": "Relaxed",
+   "care": null,
+   "country_of_origin": null,
+   "dimensions": null
+  },
+  "images": [
+   "https://www.eileenfisher.com/images/demo-shirt.jpg"
+  ],
+  "options": [
+   "Size",
+   "Color"
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "color": "Ecru",
+    "price": 1250,
+    "currency": "USD",
+    "in_stock": true
+   },
+   {
+    "size": "M",
+    "color": "Ecru",
+    "price": 1250,
+    "currency": "USD",
+    "in_stock": true
+   }
+  ],
+  "flags": {}
+ },
+ {
+  "source_site": "eileenfisher.com",
+  "source_url": "https://www.eileenfisher.com/demo-sold-out",
+  "source_product_id": "demo-7",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Linen",
+  "title": "Demo Sold Out Cardigan",
+  "breadcrumb": [
+   "Women",
+   "Sweaters"
+  ],
+  "department": "Women",
+  "description_text": "Light cardigan.",
+  "attributes": {
+   "material": "Cotton"
+  },
+  "images": [
+   "https://images.example.com/demo/cardigan-1.jpg"
+  ],
+  "options": [
+   "Size"
+  ],
+  "variants": [
+   {
+    "size": "S",
+    "color": null,
+    "price": 198,
+    "currency": "USD",
+    "in_stock": false
+   }
+  ],
+  "flags": {}
+ },
+ {
+  "source_site": "azazie.com",
+  "source_url": "https://www.azazie.com/products/demo-engraved-gift",
+  "source_product_id": "demo-8",
+  "crawled_at": "2026-11-07T09:26:54.557Z",
+  "brand": "Demo Bridal",
+  "title": "Demo Personalized Satin Robe",
+  "breadcrumb": [
+   "Gifts"
+  ],
+  "department": "Women",
+  "description_text": "Robe with an embroidered name.",
+  "attributes": {
+   "material": "Satin"
+  },
+  "images": [
+   "https://images.example.com/demo/robe-1.jpg"
+  ],
+  "options": [
+   "Size"
+  ],
+  "variants": [
+   {
+    "size": "One Size",
+    "color": null,
+    "price": 45,
+    "currency": "USD",
+    "in_stock": true
+   }
+  ],
+  "flags": {
+   "personalized": true
+  }
+ }
+]

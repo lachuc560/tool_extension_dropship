@@ -1,0 +1,12 @@
+/* Màu thương hiệu chỉ nằm ở chấm để tên nguồn giữ cùng độ dễ đọc với dữ liệu trong bảng. */
+.source-identity { --source-color: var(--accent); max-width: 100%; display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12px; font-weight: 400; line-height: 16px; }
+.source-mark { width: 6px; height: 6px; flex: 0 0 6px; background: var(--source-color); border-radius: 50%; }
+.source-name { min-width: 0; overflow-wrap: anywhere; }
+.source-aliexpress { --source-color: var(--source-aliexpress); }
+.source-amazon { --source-color: var(--source-amazon); }
+.source-walmart { --source-color: var(--source-walmart); }
+.source-zoro { --source-color: var(--source-zoro); }
+.source-staples { --source-color: var(--source-staples); }
+.source-ebay { --source-color: var(--source-ebay); }
+.source-etsy { --source-color: var(--source-etsy); }
+.source-website { --source-color: var(--source-website); }

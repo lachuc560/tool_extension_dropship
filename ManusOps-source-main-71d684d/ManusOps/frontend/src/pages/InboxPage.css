@@ -1,0 +1,185 @@
+/*
+ * G2a: bộ lọc hộp thư thành hàng chip, danh sách 380px cạnh thẻ hội thoại Aven.
+ * Trang cao bằng màn hình để từng cột tự cuộn; giữ toàn bộ hộp lọc và thao tác hiện có.
+ * Phần ghi đè `.ui-skeleton-row` là tạm cho tới khi bộ nền có SkeletonRows dạng danh sách / bong bóng (mục 8 handoff).
+ */
+
+/* ===== Khung trang ===== */
+.ui-page.inbox-page { height: calc(100dvh - var(--sandbox-h) - var(--topbar-h)); grid-template-rows: auto minmax(0, 1fr); align-content: stretch; padding-bottom: 24px; }
+.ui-page.inbox-page:has(> .ui-banner) { grid-template-rows: auto auto minmax(0, 1fr); }
+.ui-card.inbox-layout { min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+
+/* ===== Cột hộp thư ===== */
+.inbox-nav { min-width: 0; grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 0 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.inbox-nav::-webkit-scrollbar { display: none; }
+.inbox-nav__group { display: none; }
+.inbox-nav__group:first-child { margin-top: 0; }
+.inbox-nav__item { width: auto; flex: 0 0 auto; min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border-3); border-radius: var(--r-full); text-align: left; font-size: var(--fs-13); line-height: var(--lh-20); cursor: pointer; }
+.inbox-nav__item:hover { background: var(--surface-hover); }
+.inbox-nav__item.on { color: var(--fill-dark-fg); background: var(--fill-dark); border-color: var(--fill-dark); font-weight: 500; }
+.inbox-nav__item.on .inbox-nav__count { color: inherit; }
+.inbox-nav__item:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.inbox-nav__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inbox-nav__count { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); font-variant-numeric: tabular-nums; }
+
+/* ===== Cột danh sách ===== */
+.inbox-list { min-width: 0; min-height: 0; grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: var(--surface); border-radius: var(--r-card); box-shadow: var(--card-shadow); overflow: hidden; }
+.inbox-search { display: flex; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--border-2); }
+.inbox-search__field { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.inbox-search__icon { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); color: var(--text-2); pointer-events: none; }
+.inbox-search__field input { padding-left: 32px; }
+.inbox-list__scroll { min-width: 0; min-height: 0; overflow-y: auto; }
+.inbox-list__banner { margin: 12px; }
+.inbox-skeleton .ui-skeleton-row { grid-template-columns: 48px minmax(0, 1fr) 40px; gap: 10px; padding: 12px; }
+.inbox-skeleton .ui-skeleton-row .ui-skeleton--thumb { width: 48px; height: 48px; }
+.inbox-skeleton .ui-skeleton-row .ui-skeleton:nth-child(n + 4) { display: none; }
+
+.inbox-row { position: relative; width: 100%; min-width: 0; display: grid; grid-template-columns: 6px 32px minmax(0, 1fr); align-items: start; gap: 10px; padding: 12px 12px 12px 8px; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--border-2); text-align: left; cursor: pointer; }
+.inbox-row:hover { background: var(--surface-hover); }
+.inbox-row.is-selected { background: var(--surface-2); }
+.inbox-row:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.inbox-row__dot { width: 8px; height: 8px; margin-top: 6px; border-radius: var(--r-full); background: transparent; }
+.inbox-row.is-unread .inbox-row__dot { background: var(--link); }
+.inbox-row__thumb { position: relative; width: 48px; height: 48px; display: grid; place-items: center; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-2); }
+.inbox-row__thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.inbox-row__thumb--ebay { color: var(--info-text); background: var(--info-bg); border-color: var(--info-border); }
+.inbox-row__avatar { position: absolute; right: -6px; bottom: -6px; border: 2px solid var(--surface); }
+/* Cột lưới ép minmax(0, 1fr): chữ nowrap trong ô lưới không được nới rộng hàng quá bề ngang cột danh sách. */
+.inbox-row__body { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.inbox-row__top { display: flex; align-items: center; gap: 6px; }
+.inbox-row__title { min-width: 0; flex: 1 1 auto; overflow: hidden; font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+.inbox-row.is-unread .inbox-row__title { font-weight: 500; }
+.inbox-row__time { flex: 0 0 auto; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); font-variant-numeric: tabular-nums; }
+.inbox-row__sub, .inbox-row__preview { overflow: hidden; color: var(--text-3); font-size: var(--fs-12); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+.inbox-row.is-unread .inbox-row__preview { color: var(--text); font-weight: var(--fw-medium); }
+.inbox-row__preview.is-replied { color: var(--text-2); font-weight: var(--fw-regular); }
+.inbox-row__last { display: flex; align-items: center; gap: 8px; }
+.inbox-row__last .inbox-row__preview { flex: 1 1 auto; min-width: 0; }
+.inbox-row__last .ui-badge { flex: 0 0 auto; }
+.inbox-row__mark { display: inline-flex; align-items: center; margin-right: 4px; color: var(--text-2); vertical-align: -1px; }
+
+/* Avatar lấy một trong 12 màu đã chốt ở nền Aven, ổn định theo tên người mua. */
+.inbox-avatar { display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: var(--r-full); font-size: var(--fs-11); line-height: 1; font-weight: 500; text-transform: uppercase; letter-spacing: -0.02em; }
+.inbox-avatar--tone-1 { color: var(--av-1-fg); background: var(--av-1); }
+.inbox-avatar--tone-2 { color: var(--av-2-fg); background: var(--av-2); }
+.inbox-avatar--tone-3 { color: var(--av-3-fg); background: var(--av-3); }
+.inbox-avatar--tone-4 { color: var(--av-4-fg); background: var(--av-4); }
+.inbox-avatar--tone-5 { color: var(--av-5-fg); background: var(--av-5); }
+.inbox-avatar--tone-6 { color: var(--av-6-fg); background: var(--av-6); }
+.inbox-avatar--tone-7 { color: var(--av-7-fg); background: var(--av-7); }
+.inbox-avatar--tone-8 { color: var(--av-8-fg); background: var(--av-8); }
+.inbox-avatar--tone-9 { color: var(--av-9-fg); background: var(--av-9); }
+.inbox-avatar--tone-10 { color: var(--av-10-fg); background: var(--av-10); }
+.inbox-avatar--tone-11 { color: var(--av-11-fg); background: var(--av-11); }
+.inbox-avatar--tone-12 { color: var(--av-12-fg); background: var(--av-12); }
+.inbox-avatar--sm { width: 20px; height: 20px; }
+.inbox-avatar--md { width: 24px; height: 24px; }
+.inbox-avatar--lg { width: 32px; height: 32px; font-size: var(--fs-12); }
+
+/* ===== Cột hội thoại ===== */
+.inbox-thread { min-width: 0; min-height: 0; grid-column: 2; grid-row: 2; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: var(--surface); border-radius: var(--r-card); box-shadow: var(--card-shadow); overflow: hidden; }
+.inbox-thread--empty { grid-template-rows: minmax(0, 1fr); }
+.inbox-thread__empty { display: grid; place-items: center; padding: 24px; }
+.inbox-thread__head { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.inbox-thread__back { display: none; }
+.inbox-thread__who { min-width: 0; flex: 1 1 160px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.inbox-thread__who strong { overflow: hidden; color: var(--text); font-size: var(--fs-14); line-height: var(--lh-20); font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.inbox-thread__who span { overflow: hidden; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+.inbox-thread__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.inbox-thread__controls .app-select-shell, .inbox-thread__controls .app-select { width: auto; min-width: 148px; }
+.inbox-thread__item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border-2); }
+.inbox-thumb { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; overflow: hidden; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); }
+.inbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.inbox-thread__item-body { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.inbox-thread__item-body strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.inbox-thread__item-body span { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.inbox-thread__banner { margin: 0 0 8px; }
+
+.inbox-messages { min-height: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; padding: 16px 24px; }
+.inbox-thread-skeleton { gap: 10px; }
+.inbox-thread-skeleton .ui-skeleton-row { max-width: 60%; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border-2); border-radius: var(--r-3); }
+.inbox-thread-skeleton .ui-skeleton-row:nth-child(even) { margin-left: auto; }
+.inbox-thread-skeleton .ui-skeleton-row .ui-skeleton:nth-child(n + 3) { display: none; }
+.inbox-day { align-self: center; margin: 12px 0 4px; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-medium); }
+.inbox-msg { display: flex; flex-direction: column; max-width: min(72%, 640px); }
+.inbox-msg > .inbox-day { align-self: center; }
+.inbox-msg--in { align-self: flex-start; align-items: flex-start; }
+.inbox-msg--out { align-self: flex-end; align-items: flex-end; }
+.inbox-msg--note { align-self: center; align-items: center; max-width: min(84%, 720px); }
+.inbox-msg--mail { align-self: stretch; max-width: none; }
+.inbox-msg--in .inbox-day, .inbox-msg--out .inbox-day, .inbox-msg--note .inbox-day { align-self: center; }
+/* Ngày kẻ giữa cột dù bong bóng lệch trái/phải: mở rộng hàng chứa ngày ra hết bề ngang. */
+.inbox-msg:has(> .inbox-day) { max-width: none; align-self: stretch; }
+.inbox-msg--in:has(> .inbox-day) .inbox-bubble, .inbox-msg--in:has(> .inbox-day) .inbox-msg__time { max-width: min(72%, 640px); }
+.inbox-msg--out:has(> .inbox-day) .inbox-bubble { max-width: min(72%, 640px); }
+.inbox-bubble { padding: 8px 12px; color: var(--text); border-radius: var(--r-3); font-size: var(--fs-13); line-height: var(--lh-20); }
+.inbox-msg--in .inbox-bubble { background: #f1f0ee; border-bottom-left-radius: var(--r-1); }
+.inbox-msg--out .inbox-bubble { background: var(--accent-tint); border-bottom-right-radius: var(--r-1); }
+.inbox-msg--note .inbox-bubble { color: var(--warning-text); background: var(--warning-bg); border-radius: var(--r-card-sm); }
+.inbox-bubble p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inbox-bubble__sender { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-medium); }
+.inbox-msg__time { margin: 2px 4px 0; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.inbox-mail { padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-3); }
+.inbox-mail__subject { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); font-weight: 500; }
+.inbox-mail p { margin: 0; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-13); line-height: var(--lh-20); }
+.inbox-mail.is-collapsed p { max-height: 80px; overflow: hidden; }
+.inbox-mail .ui-btn--plain { margin-top: 4px; padding: 0; }
+.inbox-mail__meta { margin-top: 8px; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.inbox-media { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.inbox-bubble > .inbox-media:first-child { margin-top: 0; }
+.inbox-media__image { display: block; width: 96px; height: 96px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-2); }
+.inbox-media__image img { display: block; width: 96px; height: 96px; object-fit: cover; }
+.inbox-media__file { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px; color: var(--link); background: var(--surface); border: 1px solid var(--border-3); border-radius: var(--r-2); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-medium); }
+.inbox-media__file span { overflow-wrap: anywhere; }
+.inbox-media__file small { color: var(--text-2); }
+
+/* ===== Ô soạn ===== */
+.inbox-composer { padding: 12px 16px 16px; border-top: 1px solid var(--border); }
+.inbox-composer--note { padding: 12px 16px; }
+.inbox-composer__hint { margin: 0; color: var(--text-2); font-size: var(--fs-13); line-height: var(--lh-20); }
+.inbox-composer__box { overflow: hidden; border: 1px solid var(--border-3); border-radius: var(--r-2); }
+.inbox-composer__box:focus-within { outline: 2px solid var(--link); outline-offset: -1px; border-color: var(--link); }
+.inbox-composer__box.is-note { background: var(--caution-bg); border-color: var(--warning-border); }
+.inbox-composer__box textarea { min-height: 64px; padding: 10px 12px; background: transparent; border: 0; border-radius: 0; box-shadow: none; resize: vertical; }
+.inbox-composer__box textarea:focus { outline: none; }
+.inbox-composer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px; border-top: 1px solid var(--border-2); }
+.inbox-composer__row .check-row { min-height: 28px; margin-right: auto; font-size: var(--fs-12); }
+.inbox-macros { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.inbox-macros__hint { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+.inbox-macros__retry { padding: 0; background: transparent; border: 0; font-size: var(--fs-12); cursor: pointer; }
+.inbox-macro { display: inline-flex; align-items: stretch; min-height: 28px; overflow: hidden; background: var(--surface); border: 1px solid var(--border-3); border-radius: var(--r-2); }
+.inbox-macro__use, .inbox-macro__x { display: inline-flex; align-items: center; padding: 0 10px; color: var(--text); background: transparent; border: 0; font-size: var(--fs-12); line-height: var(--lh-16); cursor: pointer; }
+.inbox-macro__use:hover, .inbox-macro__x:hover { background: var(--surface-hover); }
+.inbox-macro__x { padding: 0 6px; color: var(--text-2); border-left: 1px solid var(--border-2); }
+.inbox-macro__x:disabled { color: var(--text-3); cursor: not-allowed; }
+.inbox-macro__use:focus-visible, .inbox-macro__x:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+/* ===== Màn hẹp ===== */
+@media (max-width: 1280px) {
+  .ui-card.inbox-layout { grid-template-columns: 340px minmax(0, 1fr); }
+  .inbox-messages { padding: 16px; }
+  .inbox-thread__controls .app-select-shell, .inbox-thread__controls .app-select { min-width: 136px; }
+}
+@media (max-width: 1024px) {
+  .ui-card.inbox-layout { grid-template-columns: minmax(0, 1fr); }
+  .inbox-layout .inbox-thread { display: none; }
+  .inbox-layout.has-thread .inbox-nav, .inbox-layout.has-thread .inbox-list { display: none; }
+  .inbox-layout.has-thread .inbox-thread { display: grid; grid-column: 1; grid-row: 1 / -1; }
+  .inbox-thread__back { display: inline-flex; }
+}
+@media (max-width: 767px) {
+  .ui-page.inbox-page { height: calc(100dvh - var(--sandbox-h) - var(--topbar-h)); padding-bottom: 12px; }
+  .ui-card.inbox-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .inbox-nav { gap: 4px; }
+  .inbox-nav::-webkit-scrollbar { display: none; }
+  .inbox-nav__group { display: none; }
+  .inbox-nav__item { min-height: 32px; padding: 0 10px; }
+  .inbox-nav__item.on { border-color: var(--fill-dark); }
+  .ui-card.inbox-layout.has-thread { grid-template-rows: minmax(0, 1fr); }
+  .inbox-messages { padding: 12px; }
+  .inbox-msg { max-width: 88%; }
+  .inbox-thread__head { padding: 8px 12px; }
+  .inbox-thread__controls { width: 100%; margin-left: 0; justify-content: flex-start; }
+  .inbox-composer { padding: 10px 12px 12px; }
+  .inbox-composer__row .check-row { width: 100%; }
+}

@@ -1,0 +1,16 @@
+/* AlertRuleEditor — drawer sửa quy tắc cảnh báo. Tách từ index.css ở P0 (2026-09-05); chỉ file trang này được sửa khi chuyển trang. */
+.alert-rule-editor { top: 10px; width: min(520px, calc(100vw - 20px)); }
+.alert-rule-form { display: grid; gap: 16px; padding-top: 10px; }
+.alert-rule-form label > small, .channel-choice small { color: var(--text-3); font-size: var(--fs-11); font-weight: 450; line-height: 1.5; }
+.alert-rule-form code { padding: 1px 4px; background: var(--surface-pressed); border-radius: 4px; font: var(--font-note)/var(--line-note) var(--font-code); }
+.channel-fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+.channel-fieldset legend { margin-bottom: 7px; color: var(--text-2); font-size: var(--fs-13); font-weight: 650; }
+.channel-choice-grid { display: grid; gap: 7px; }
+.channel-choice { grid-template-columns: 16px minmax(0, 1fr); align-items: start; gap: 9px; padding: 10px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--r-2); cursor: pointer; }
+.channel-choice:hover { border-color: var(--border-strong); }
+.channel-choice.selected { background: var(--accent-tint); border-color: var(--accent); box-shadow: var(--shadow-focus); }
+.channel-choice > input { margin-top: 2px; }
+.channel-choice > span, .alert-active-check > span { display: grid; gap: 2px; }
+.channel-choice strong, .alert-active-check strong { color: var(--text); font-size: var(--fs-12); }
+.alert-active-check { padding: 10px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--r-2); }
+.alert-active-check small { color: var(--text-3); font-size: var(--fs-11); }

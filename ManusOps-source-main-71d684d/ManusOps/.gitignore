@@ -1,0 +1,70 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+keys/*
+!keys/.gitkeep
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+artifacts/
+TestResults/
+*.trx
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+frontend/node_modules/
+extension/node_modules/
+extension/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Backups
+backups/
+releases/
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+*.coverage
+
+# Ban dong goi extension + cau hinh may ca nhan
+extension-v*.zip
+.claude/
+
+# Symlink/copy các project khác nằm cạnh repo (đã có trong .dockerignore)
+Tool-Grok/
+Dropship-Grok
+POD-Grok
+
+# Lưu trữ cũ (bàn giao, đề bài Codex, gói review) + worktree lạc vào thư mục chính
+_luu-tru/
+Ebay-Manager-Grok-*/
+
+# Skill cài cho máy cá nhân
+.agents/
+skills-lock.json
+
+# Ảnh AI Studio khi chạy máy dev (trên VPS: /opt/ebay-manager/media, gắn vào container)
+# (neo ở gốc — "media/" trần sẽ khớp cả src/EbayManager.Api/Integrations/Media/ vì macOS không phân biệt hoa thường)
+/media/
+/src/EbayManager.Api/media/
+
+# Dữ liệu crawl & API key cục bộ của CSV Studio khi chạy dev
+tools/csv-studio/data/

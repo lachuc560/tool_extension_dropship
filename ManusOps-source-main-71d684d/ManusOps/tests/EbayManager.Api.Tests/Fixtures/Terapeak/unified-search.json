@@ -1,0 +1,162 @@
+{
+ "request": {
+  "query": "query UnifiedSearch(\n  $terapeakResearchInput: TerapeakResearchInput!,\n  $terapeakListingInput: TerapeakListingInput!,\n  $activeResearchInput: ActiveListingsResearchInput!,\n  $activeSearchInput: SearchListingsInput!,\n  $includeSoldAggregates: Boolean!,\n  $includeActiveListingCount: Boolean!,\n  $includeActiveAggregates: Boolean!,\n  $includeSoldSearchResults: Boolean!,\n  $includeActiveSearchResults: Boolean!,\n  $includeActiveSearch: Boolean!\n) {\n  terapeakResearch(input: $terapeakResearchInput) @include(if: $includeSoldAggregates) {\n    summary {\n      dataQuality {\n        resultsTruncated {\n          truncationLimit\n        }\n      }\n      soldPrice {\n        avgPrice { amount currency }\n        percentage\n        priorAvgPrice { amount currency }\n      }\n      priceRange {\n        minPrice { amount currency }\n        maxPrice { amount currency }\n      }\n      avgShipping { amount currency }\n      freeShippingPercent\n      itemSoldCount\n      unsoldListingsCount\n      soldListingsCount\n      sellerCount\n      totalRevenue { amount currency }\n    }\n  }\n  activeListingsResearch(input: $activeResearchInput) @include(if: $includeActiveListingCount) {\n    summary {\n      uniqueListingCount\n    }\n  }\n  soldSearchResults: terapeakResearch(input: $terapeakResearchInput) @include(if: $includeSoldSearchResults) {\n    listingMetrics(input: $terapeakListingInput) {\n      nextPageAvailable\n      listings {\n        bidCount\n        buyingFormat\n        itemSoldCount\n        itemOnHold\n        lastSoldDateTime\n        listing {\n          id\n          title\n          image { url }\n        }\n        listingReference {\n          listing {\n            listingLifecycle {\n              actualEndAt\n            }\n          }\n        }\n        avgSoldPrice { amount currency }\n        avgShipping { amount currency }\n        totalSales { amount currency }\n        freeShippingPercent\n        emsShippingPercent\n      }\n    }\n  }\n  activeTabAggregates: activeListingsResearch(input: $activeResearchInput) @include(if: $includeActiveAggregates) {\n    summary {\n      listingCount\n      uniqueListingCount\n      averageListingPrice { amount currency }\n      averageShippingPrice { amount currency }\n      freeShippingPercentage\n      promotedListingsPercentage\n    }\n  }\n  activeSearchResults: searchListings(listingInput: $activeSearchInput) @include(if: $includeActiveSearch) {\n    searchListingsMetrics @include(if: $includeActiveAggregates) {\n      itemsPriceRange {\n        minPrice {\n          converted { value currency }\n        }\n        maxPrice {\n          converted { value currency }\n        }\n      }\n    }\n    diagnostic @include(if: $includeActiveSearchResults) {\n      key\n      message\n    }\n    paginationOutput @include(if: $includeActiveSearchResults) {\n      nextCursor\n      previousCursor\n    }\n    listings @include(if: $includeActiveSearchResults) {\n      listingId\n      searchIndexData {\n        fullCalculatedShipping {\n          shipCost {\n            amount\n            currency\n          }\n        }\n        zoomGuid\n        title\n        currentPrice { amount currency }\n        buyerFixedShippingCost { amount currency }\n        listingFormat\n        bids\n        watchCount\n        isPromotedListing\n        startTime\n      }\n    }\n  }\n}",
+  "variables": {
+   "terapeakResearchInput": {
+    "title": "insulated tumbler",
+    "marketplaceId": "EBAY-US",
+    "dateTimeRange": {
+     "startDateTime": "2026-07-13T07:00:00.000Z",
+     "endDateTime": "2026-10-12T06:59:59.000Z"
+    },
+    "checkoutStatus": [
+     "COMPLETED"
+    ],
+    "refundStatus": [
+     "NO_REFUND"
+    ],
+    "wackoTransaction": false
+   },
+   "terapeakListingInput": {
+    "pagination": {
+     "limit": 50,
+     "offset": 0
+    }
+   },
+   "activeResearchInput": {
+    "title": "insulated tumbler"
+   },
+   "activeSearchInput": {
+    "limit": 20
+   },
+   "includeSoldAggregates": true,
+   "includeActiveListingCount": true,
+   "includeActiveAggregates": false,
+   "includeSoldSearchResults": true,
+   "includeActiveSearchResults": false,
+   "includeActiveSearch": false
+  }
+ },
+ "response": {
+  "data": {
+   "terapeakResearch": {
+    "summary": {
+     "dataQuality": null,
+     "soldPrice": {
+      "avgPrice": {
+       "amount": "31.72",
+       "currency": "USD"
+      },
+      "percentage": "0.8600",
+      "priorAvgPrice": {
+       "amount": "31.45",
+       "currency": "USD"
+      }
+     },
+     "priceRange": {
+      "minPrice": {
+       "amount": "0.01",
+       "currency": "USD"
+      },
+      "maxPrice": {
+       "amount": "9500.00",
+       "currency": "USD"
+      }
+     },
+     "avgShipping": {
+      "amount": "9.31",
+      "currency": "USD"
+     },
+     "freeShippingPercent": "36.86",
+     "itemSoldCount": "38042",
+     "unsoldListingsCount": "91773",
+     "soldListingsCount": "26439",
+     "sellerCount": "16729",
+     "totalRevenue": {
+      "amount": "1206523.08",
+      "currency": "USD"
+     }
+    }
+   },
+   "activeListingsResearch": {
+    "summary": {
+     "uniqueListingCount": "1000"
+    }
+   },
+   "soldSearchResults": {
+    "listingMetrics": {
+     "nextPageAvailable": true,
+     "listings": [
+      {
+       "bidCount": "0",
+       "buyingFormat": "FIXED_PRICE",
+       "itemSoldCount": "103",
+       "itemOnHold": false,
+       "lastSoldDateTime": "2026-08-31T04:23:00Z",
+       "listing": {
+        "id": "306986684420",
+        "title": "Stanley Halloween Web Glow H2.0 40oz Tumbler Limited Edition- New Fast Shipping",
+        "image": {
+         "url": "https://i.ebayimg.com/00/s/MTI4MFg5NzE=/z/xNoAAeSwkPxqJF90/$_1.JPG?set_id=8800005007"
+        }
+       },
+       "listingReference": {
+        "listing": {
+         "listingLifecycle": {
+          "actualEndAt": "2026-08-31T04:48:16.000Z"
+         }
+        }
+       },
+       "avgSoldPrice": {
+        "amount": "47.99",
+        "currency": "USD"
+       },
+       "avgShipping": {
+        "amount": "43.27",
+        "currency": "USD"
+       },
+       "totalSales": {
+        "amount": "4942.97",
+        "currency": "USD"
+       },
+       "freeShippingPercent": "99.02",
+       "emsShippingPercent": "0"
+      },
+      {
+       "bidCount": "0",
+       "buyingFormat": "FIXED_PRICE",
+       "itemSoldCount": "78",
+       "itemOnHold": false,
+       "lastSoldDateTime": "2026-10-02T14:00:00Z",
+       "listing": {
+        "id": "800563468867",
+        "title": "Starbucks x Owala FreeSip Insulated Tumbler 2026 Limited Edition 24oz - Pink New",
+        "image": {
+         "url": "https://i.ebayimg.com/00/s/MTI4MFgxMjgw/z/2AMAAeSwqn9qjQLX/$_57.JPG?set_id=880000500F"
+        }
+       },
+       "listingReference": {
+        "listing": {
+         "listingLifecycle": {
+          "actualEndAt": "2026-10-26T01:11:05.000Z"
+         }
+        }
+       },
+       "avgSoldPrice": {
+        "amount": "37.81",
+        "currency": "USD"
+       },
+       "avgShipping": null,
+       "totalSales": {
+        "amount": "2948.80",
+        "currency": "USD"
+       },
+       "freeShippingPercent": "100.00",
+       "emsShippingPercent": "0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,83 @@
+/* G2a: giữ nhịp 12px và chữ 400/500 của Aven trong các bố cục riêng của Tổng quan. */
+
+/* Lưới thẻ */
+.hub-grid { display: grid; gap: 12px; }
+.hub-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hub-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub-grid--charts { grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr); }
+.hub-grid--charts.hub-grid--single { grid-template-columns: minmax(0, 1fr); }
+
+/* Luồng công việc: 4 bước nối bằng mũi tên, chỉ số cần chú ý đổi màu chữ, không tô nền */
+.hub-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.hub-steps__item { position: relative; min-width: 0; display: flex; }
+.hub-steps__item + .hub-steps__item { border-left: 1px solid var(--border-2); }
+.hub-steps__arrow { position: absolute; top: 50%; left: -9px; z-index: 1; width: 18px; height: 18px; display: grid; place-items: center; color: var(--text-3); background: var(--surface); border: 1px solid var(--border-2); border-radius: var(--r-full); transform: translateY(-50%); }
+.hub-step { min-width: 0; flex: 1 1 auto; display: grid; gap: 2px; padding: 14px 16px 14px 20px; color: var(--text); text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.hub-steps__item:first-child .hub-step { padding-left: 16px; }
+.hub-step:hover { background: var(--surface-hover); }
+.hub-step:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.hub-step__num { display: flex; align-items: baseline; gap: 6px; color: var(--text); font-size: 22px; line-height: 28px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.hub-step__num b { font-weight: 400; }
+.hub-step__num small { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); font-weight: var(--fw-regular); }
+.hub-step__label { color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); }
+.hub-step__desc { overflow: hidden; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+.hub-step--att .hub-step__num b, .hub-step--hot .hub-step__num b { color: var(--text); }
+
+/* Ảnh đại diện chữ cái đầu: một tông xám, không gradient */
+.hub-avatar { width: 32px; height: 32px; display: inline-grid; place-items: center; flex: 0 0 32px; color: var(--av-8-fg); background: var(--av-8); border-radius: var(--r-full); font-size: var(--fs-12); font-weight: 500; letter-spacing: 0.02em; }
+
+/* Danh sách hàng (đơn gần đây, hoạt động listing) */
+.hub-list { margin: 0; padding: 0; list-style: none; }
+.hub-list li + li { border-top: 1px solid var(--border-2); }
+.hub-list__row { min-height: 52px; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 16px; color: var(--text); text-decoration: none; transition: background-color var(--dur-fast) var(--ease); }
+.hub-list__row--plain { grid-template-columns: minmax(0, 1fr) auto; min-height: 48px; }
+.hub-list__row:hover { background: var(--surface-hover); }
+.hub-list__row:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.hub-list__body { min-width: 0; display: grid; gap: 2px; }
+.hub-list__body strong { overflow: hidden; color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); text-overflow: ellipsis; white-space: nowrap; }
+.hub-list__body small { overflow: hidden; color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); text-overflow: ellipsis; white-space: nowrap; }
+.hub-list__meta { display: grid; justify-items: end; gap: 4px; }
+.hub-list__meta b { color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+
+/* Thanh tỷ lệ (quy trình đơn, nguồn sản phẩm, nhân viên) */
+.hub-bars { margin: 0; padding: 4px 16px 8px; list-style: none; }
+.hub-bars__row { display: block; padding: 10px 0; }
+.hub-bars__row + .hub-bars__row { border-top: 1px solid var(--border-2); }
+.hub-bars__link { display: block; color: inherit; text-decoration: none; border-radius: var(--r-1); }
+.hub-bars__link:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.hub-bars__line { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text); font-size: var(--fs-13); line-height: var(--lh-20); }
+.hub-bars__label { min-width: 0; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.hub-bars__line b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+.hub-bar { display: block; height: 4px; margin-top: 6px; overflow: hidden; background: var(--surface-selected); border-radius: var(--r-full); }
+.hub-bar i { display: block; height: 100%; background: var(--fill-brand); border-radius: inherit; }
+.hub-bar--success i { background: var(--success-fill); }
+.hub-bar--critical i { background: var(--critical-fill); }
+
+/* Xếp hạng nhân viên */
+.hub-rank { margin: 0; padding: 4px 16px 8px; list-style: none; }
+.hub-rank__row { display: grid; grid-template-columns: 16px 32px minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px 0; }
+.hub-rank__row + .hub-rank__row { border-top: 1px solid var(--border-2); }
+.hub-rank__n { color: var(--text-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.hub-rank__body { min-width: 0; display: grid; gap: 2px; }
+.hub-rank__sub { color: var(--text-2); font-size: var(--fs-12); line-height: var(--lh-16); }
+
+@media (max-width: 1180px) {
+  .hub-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-grid--3 > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .hub-grid--charts { grid-template-columns: 1fr; }
+  .hub-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-steps__item:nth-child(3) { border-left: 0; }
+  .hub-steps__item:nth-child(n + 3) { border-top: 1px solid var(--border-2); }
+  .hub-steps__item:nth-child(3) .hub-steps__arrow { display: none; }
+}
+@media (max-width: 767px) {
+  .hub-grid--2, .hub-grid--3 { grid-template-columns: 1fr; }
+  .hub-grid--3 > :last-child { grid-column: auto; }
+  .hub-steps { grid-template-columns: 1fr; }
+  .hub-steps__item { border-left: 0; }
+  .hub-steps__item + .hub-steps__item { border-top: 1px solid var(--border-2); }
+  .hub-steps__arrow { display: none; }
+  .hub-step { padding-left: 16px; }
+}

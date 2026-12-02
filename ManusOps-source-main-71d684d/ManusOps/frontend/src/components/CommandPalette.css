@@ -1,0 +1,21 @@
+/* Dùng mặt giấy và cùng nhịp bo với hộp thoại để tìm kiếm vẫn thuộc khung Aven. */
+.palette-backdrop { position: fixed; inset: 0; z-index: var(--z-dialog); display: grid; place-items: start center; padding: min(14vh, 120px) 16px 20px; background: var(--overlay); backdrop-filter: blur(2px); }
+.palette { width: min(520px, 100%); padding: 16px; overflow: hidden; background: var(--paper); border: 0; border-radius: var(--r-dialog); box-shadow: var(--shadow-dialog); }
+.palette-search { min-height: 44px; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; color: var(--text-3); }
+.palette-search input { height: 44px; min-height: 44px; padding: 0; color: var(--text); background: transparent; border: 0; border-radius: var(--r-control); box-shadow: none; font-size: 16px; font-weight: 400; }
+.palette-search input:hover, .palette-search input:focus { border: 0; box-shadow: none; }
+.palette-results { max-height: min(58vh, 460px); margin: 8px 0 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.palette-results li { margin: 0; padding: 0; }
+.palette-row { width: 100%; min-height: 48px; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 6px 9px; color: var(--text-2); background: transparent; border: 0; border-radius: var(--r-control); text-align: left; cursor: pointer; }
+.palette-row:hover, .palette-row:focus-visible { color: var(--text); background: var(--fill-scope); }
+.palette-row-icon { width: 28px; height: 28px; display: grid; place-items: center; color: var(--text-3); background: var(--icon-btn-bg); border-radius: 8px; }
+.palette-row-copy { min-width: 0; display: grid; gap: 1px; }
+.palette-row-copy strong, .palette-row-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-row-copy strong { font-size: 13px; font-weight: 500; }
+.palette-row-copy small { color: var(--text-3); font-size: 12px; }
+/* Nền hover đậm hơn giấy nên phụ đề dùng chữ phụ để vẫn đạt 4.5:1. */
+.palette-row:hover .palette-row-copy small, .palette-row:focus-visible .palette-row-copy small { color: var(--text-2); }
+.palette-empty { min-height: 120px; display: grid; place-content: center; gap: 4px; color: var(--text-3); text-align: center; }
+.palette-empty strong { color: var(--text-2); font-weight: 500; }
+.palette-empty span { font-size: 12px; overflow-wrap: anywhere; }
+.palette-hint { margin: 8px 0 0; padding: 12px 0 0; color: var(--text-3); border-top: 1px solid var(--border-2); font-size: 12px; }

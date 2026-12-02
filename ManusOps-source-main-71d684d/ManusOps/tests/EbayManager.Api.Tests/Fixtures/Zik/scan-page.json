@@ -1,0 +1,55 @@
+{
+ "result": {
+  "scanResult": [
+   {
+    "autoScanDetailId": 116726580,
+    "autoScanId": 194845,
+    "userId": 0,
+    "ebayImage": "https://i.ebayimg.com/images/g/2coAAeSwPeFqFo-w/s-l1600.webp",
+    "supplierImage": "https://m.media-amazon.com/images/I/51O4mzOMl9L._SY300_SX300_QL70_FMwebp_.jpg",
+    "ebayTitle": "Rogaine Men Hair Treatment Solution - 2 fl oz",
+    "suppliertitle": "Men's Rogaine Extra Strength 5% Minoxidil Topical Solution for Hair Loss & Regrowth, Topical Treatment for Men, Unscented Minoxidil Follicle Booster Solution, 1-Month Supply, 2 fl. oz",
+    "ebayPrice": 39.99,
+    "supplierPrice": 29.97,
+    "sucessRate": 70,
+    "sales": 42,
+    "compition": 10,
+    "roi": 13.75,
+    "profit": 4.12,
+    "sellthrough": 600,
+    "asin": "B0009RF9PA",
+    "ebayId": 206296511063,
+    "isDeleted": false,
+    "ebayLink": "https://www.ebay.com/itm/206296511063",
+    "supplierLink": "https://www.amazon.com/dp/B0009RF9PA",
+    "supplier": "US"
+   },
+   {
+    "autoScanDetailId": 116726581,
+    "autoScanId": 194845,
+    "userId": 0,
+    "ebayImage": "https://i.ebayimg.com/00/s/OTEwWDE1MDA=/z/OqUAAOSwj7hlDpr-/$_1.JPG?set_id=880000500F",
+    "supplierImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81r76b6URbL._AC_SX342_SY445_QL70_FMwebp_.jpg",
+    "ebayTitle": "SureFire G2X Pro Dual-Output LED Flashlight with Click Switch, Black",
+    "suppliertitle": "G2X Pro Dual-Output LED Flashlight with click switch, Black",
+    "ebayPrice": 132.99,
+    "supplierPrice": 97.77,
+    "sucessRate": 80,
+    "sales": 30,
+    "compition": 5,
+    "roi": 16.67,
+    "profit": 16.3,
+    "sellthrough": 660,
+    "asin": "B009F7J960",
+    "ebayId": 225786038456,
+    "isDeleted": false,
+    "ebayLink": "https://www.ebay.com/itm/225786038456",
+    "supplierLink": "https://www.amazon.com/dp/B009F7J960",
+    "supplier": "US"
+   }
+  ],
+  "recordsFiltered": 2,
+  "recordsTotal": 2
+ },
+ "success": true
+}

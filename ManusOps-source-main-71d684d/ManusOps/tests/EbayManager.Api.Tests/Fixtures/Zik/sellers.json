@@ -1,0 +1,32 @@
+{
+ "success": true,
+ "result": [
+  {
+   "sellerName": "gruv-entertainment",
+   "sellerLocation": "US",
+   "feedback": 745998,
+   "sales": 671336,
+   "currencySymbol": null,
+   "searchedUserID": 2576783,
+   "isFire": true
+  },
+  {
+   "sellerName": "galactictoysllc",
+   "sellerLocation": "US",
+   "feedback": 166189,
+   "sales": 231504,
+   "currencySymbol": null,
+   "searchedUserID": 2052229,
+   "isFire": true
+  },
+  {
+   "sellerName": "outdoorpowerequipment",
+   "sellerLocation": "US",
+   "feedback": 172245,
+   "sales": 266496,
+   "currencySymbol": null,
+   "searchedUserID": 3440856,
+   "isFire": true
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "result": {
+  "data": {
+   "similiar": null,
+   "price": null,
+   "outOfStock": null,
+   "pictureUrl": null,
+   "asin": null,
+   "title": null,
+   "totalReviews": null,
+   "rating": null,
+   "isPrime": null,
+   "amazonSite": null,
+   "profit": null,
+   "roi": null,
+   "profitMarginPercentage": null
+  },
+  "message": "success"
+ },
+ "success": true
+}

@@ -1,0 +1,15 @@
+{
+ "result": {
+  "item": {
+   "asin": "123456789",
+   "amazonTitle": "Patio Umbrella Base 40 lb",
+   "amazonImageURL": "https://i5.walmartimages.com/seo/base.jpeg",
+   "amazonFormattedPrice": "$14.97",
+   "outOfStock": false,
+   "profit": 3.1,
+   "profitMarginPercentage": 20.5,
+   "roi": 40.2
+  }
+ },
+ "success": true
+}

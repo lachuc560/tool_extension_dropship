@@ -1,0 +1,67 @@
+{
+ "result": [
+  {
+   "image": "https://i.ebayimg.com/images/g/cLEAAeSwhLRqFWCl/s-l1600.webp",
+   "title": "U-POL Raptor Adhesion Promoter 1K Aerosol Automotive, Clear, 12oz, 2 Pack",
+   "sales": 1,
+   "totalSold": 3,
+   "price": 51.99,
+   "profit": 17.45,
+   "asin": "B07DGP6T45",
+   "seller": "tcpglobal",
+   "currencySymbol": "$",
+   "itemId": 389644974879,
+   "isFire": true,
+   "feedback": null
+  },
+  {
+   "image": "https://i.ebayimg.com/00/s/MTYwMFgxMTIy/z/ZZYAAOSwKAFnmIKB/$_1.JPG?set_id=2",
+   "title": "Inspector Morse The Complete Series DVD NEW",
+   "sales": 1,
+   "totalSold": 24,
+   "price": 62.55,
+   "profit": 12.5,
+   "asin": "B07Y4MXWZR",
+   "seller": "gruv-entertainment",
+   "currencySymbol": "$",
+   "itemId": 125557276682,
+   "isFire": true,
+   "feedback": null
+  },
+  {
+   "image": "https://i.ebayimg.com/00/s/MTYwMFgxMTI3/z/2igAAOSwFDxnmMa-/$_1.JPG?set_id=2",
+   "title": "Illuminations Despicable Me 4-Movie Collection DVD NEW",
+   "sales": 3,
+   "totalSold": 77,
+   "price": 19.96,
+   "profit": 6.88,
+   "asin": "B09PCLGMB5",
+   "seller": "gruv-entertainment",
+   "currencySymbol": "$",
+   "itemId": 126591348291,
+   "isFire": true,
+   "feedback": null
+  },
+  {
+   "image": null,
+   "title": "Broken row without item id",
+   "sales": "5",
+   "price": "9.99",
+   "asin": "B000000000",
+   "itemId": null
+  },
+  {
+   "image": null,
+   "title": "String numbers row",
+   "sales": "7",
+   "totalSold": "70",
+   "price": "12.50",
+   "profit": "3.10",
+   "asin": "B0STRING01",
+   "seller": "strseller",
+   "itemId": "111222333444",
+   "isFire": false
+  }
+ ],
+ "success": true
+}
